@@ -39,3 +39,8 @@ extension IETF.RFC.`6066`.CertificateStatusType {
     /// ocsp (1) — the status is an OCSP response (RFC 6960).
     public static let ocsp = Self(__unchecked: (), rawValue: 1)
 }
+
+extension IETF.RFC.`6066`.CertificateStatusType {
+    /// The one-byte wire encoding of this code point.
+    var byte: Byte { Byte(rawValue) }
+}

@@ -42,21 +42,23 @@ extension IETF.RFC.`6066` {
         public init() {
             self.init(request: OCSPStatusRequest())
         }
+    }
+}
 
-        /// The wire discriminator for this payload — always `ocsp(1)`.
-        public var statusType: CertificateStatusType { .ocsp }
+extension IETF.RFC.`6066`.CertificateStatusRequest {
+    /// The wire discriminator for this payload — always `ocsp(1)`.
+    public var statusType: IETF.RFC.`6066`.CertificateStatusType { .ocsp }
 
-        /// The extension type for this payload (`status_request`).
-        public static let extensionType: IETF.RFC.`8446`.ExtensionType = .statusRequest
+    /// The extension type for this payload (`status_request`).
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .statusRequest
 
-        /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
-        ///
-        /// - Throws: ``IETF_RFC_8446/Extension/Data/Error`` if the body exceeds the
-        ///   envelope's 65535-byte limit.
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-                try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
-            }
+    /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
+    ///
+    /// - Throws: ``IETF_RFC_8446/Extension/Data/Error`` if the body exceeds the
+    ///   envelope's 65535-byte limit.
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
+            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
         }
     }
 }
@@ -66,7 +68,7 @@ extension IETF.RFC.`6066`.CertificateStatusRequest: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(value.statusType.rawValue))
+        buffer.append(value.statusType.byte)
         OCSPStatusRequest.serialize(value.request, into: &buffer)
     }
 
@@ -76,7 +78,7 @@ extension IETF.RFC.`6066`.CertificateStatusRequest: Binary.Serializable {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
 
         let statusType: UInt8
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             statusType = try reader.byte()
         } catch {
             throw .truncated
@@ -86,7 +88,7 @@ extension IETF.RFC.`6066`.CertificateStatusRequest: Binary.Serializable {
         }
 
         let fields: (responderIDList: [[Byte]], requestExtensions: [Byte])
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             fields = try reader.ocspStatusRequestFields()
             try reader.expectEnd()
         } catch {
@@ -96,7 +98,7 @@ extension IETF.RFC.`6066`.CertificateStatusRequest: Binary.Serializable {
             }
         }
         let request: OCSPStatusRequest
-        do {
+        do throws(IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest.Error) {
             request = try OCSPStatusRequest(
                 responderIDList: fields.responderIDList,
                 requestExtensions: fields.requestExtensions

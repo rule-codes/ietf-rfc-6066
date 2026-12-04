@@ -51,3 +51,8 @@ extension IETF.RFC.`6066`.TrustedAuthority.IdentifierType {
     /// cert_sha1_hash (3) — SHA-1 hash of the CA's DER certificate.
     public static let certSHA1Hash = Self(__unchecked: (), rawValue: 3)
 }
+
+extension IETF.RFC.`6066`.TrustedAuthority.IdentifierType {
+    /// The one-byte wire encoding of this code point.
+    var byte: Byte { Byte(rawValue) }
+}

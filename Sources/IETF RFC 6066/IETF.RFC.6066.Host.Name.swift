@@ -87,7 +87,7 @@ extension IETF.RFC.`6066`.Host.Name: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
         let raw: [Byte]
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             raw = try reader.vector16()
             try reader.expectEnd()
         } catch {

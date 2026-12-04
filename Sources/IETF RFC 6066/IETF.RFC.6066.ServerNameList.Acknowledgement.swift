@@ -20,7 +20,7 @@ extension IETF.RFC.`6066`.ServerNameList {
     /// ## Example
     ///
     /// ```swift
-    /// let encryptedExtensions = [IETF_RFC_6066.ServerNameList.Acknowledgement().extensionData]
+    /// let encryptedExtensions = [try IETF_RFC_6066.ServerNameList.Acknowledgement().extensionData]
     /// ```
     public struct Acknowledgement: Sendable, Hashable {
         /// Creates the empty acknowledgement body.
@@ -34,10 +34,13 @@ extension IETF.RFC.`6066`.ServerNameList.Acknowledgement {
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope
     /// with an empty `extension_data`.
+    ///
+    /// - Throws: ``IETF_RFC_8446/Extension/Data/Error``; the envelope accepts this
+    ///   body, so the error does not occur in practice.
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
-        // swift-format-ignore: NeverUseForceTry
-        // swiftlint:disable:next force_try
-        try! IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: [])
+        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
+            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: [])
+        }
     }
 }
 

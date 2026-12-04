@@ -42,7 +42,7 @@ extension IETF.RFC.`6066`.ServerName: Binary.Serializable {
         _ serverName: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(serverName.nameType.rawValue))
+        buffer.append(serverName.nameType.byte)
         IETF.RFC.`6066`.Host.Name.serialize(serverName.hostName, into: &buffer)
     }
 
@@ -51,7 +51,7 @@ extension IETF.RFC.`6066`.ServerName: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
         let fields: (nameType: UInt8, name: [Byte])
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             fields = try reader.serverNameFields()
             try reader.expectEnd()
         } catch {
@@ -69,7 +69,7 @@ extension IETF.RFC.`6066`.ServerName: Binary.Serializable {
             throw .unknownNameType(nameType)
         }
         let hostName: IETF.RFC.`6066`.Host.Name
-        do {
+        do throws(IETF.RFC.`6066`.Host.Name.Error) {
             hostName = try IETF.RFC.`6066`.Host.Name(rawValue: name)
         } catch {
             throw .invalidHostName(error)

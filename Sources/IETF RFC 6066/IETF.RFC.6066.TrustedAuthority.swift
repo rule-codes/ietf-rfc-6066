@@ -66,7 +66,7 @@ extension IETF.RFC.`6066`.TrustedAuthority: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(value.identifierType.rawValue))
+        buffer.append(value.identifierType.byte)
         switch value {
         case .preAgreed:
             break

@@ -47,23 +47,25 @@ extension IETF.RFC.`6066` {
         init(__unchecked: Void, serverNameList: [ServerName]) {
             self.serverNameList = serverNameList
         }
+    }
+}
 
-        /// The offered `host_name`, if the list carries one.
-        public var hostName: Host.Name? {
-            serverNameList.first { $0.nameType == .hostName }?.hostName
-        }
+extension IETF.RFC.`6066`.ServerNameList {
+    /// The offered `host_name`, if the list carries one.
+    public var hostName: IETF.RFC.`6066`.Host.Name? {
+        serverNameList.first { $0.nameType == .hostName }?.hostName
+    }
 
-        /// The extension type for this payload (`server_name`).
-        public static let extensionType: IETF.RFC.`8446`.ExtensionType = .serverName
+    /// The extension type for this payload (`server_name`).
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .serverName
 
-        /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
-        ///
-        /// - Throws: ``IETF_RFC_8446/Extension/Data/Error`` if the body exceeds the
-        ///   envelope's 65535-byte limit.
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-                try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
-            }
+    /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
+    ///
+    /// - Throws: ``IETF_RFC_8446/Extension/Data/Error`` if the body exceeds the
+    ///   envelope's 65535-byte limit.
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
+            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
         }
     }
 }
@@ -126,7 +128,7 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
         let block: [Byte]
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             block = try reader.vector16()
             try reader.expectEnd()
         } catch {
@@ -140,7 +142,7 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
         var serverNames: [IETF.RFC.`6066`.ServerName] = []
         while !sub.isAtEnd {
             let fields: (nameType: UInt8, name: [Byte])
-            do {
+            do throws(IETF.RFC.`6066`.Wire.Error) {
                 fields = try sub.serverNameFields()
             } catch {
                 switch error {
@@ -148,7 +150,7 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
                 case .truncated, .lengthOverflow: throw .truncated
                 }
             }
-            do {
+            do throws(IETF.RFC.`6066`.ServerName.Error) {
                 serverNames.append(try IETF.RFC.`6066`.ServerName(nameType: fields.nameType, name: fields.name))
             } catch {
                 switch error {

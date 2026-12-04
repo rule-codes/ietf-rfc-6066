@@ -42,3 +42,8 @@ extension IETF.RFC.`6066`.CertificateURL.CertChainType {
     /// pkipath (1) — a single URL refers to a DER PkiPath certificate chain.
     public static let pkipath = Self(__unchecked: (), rawValue: 1)
 }
+
+extension IETF.RFC.`6066`.CertificateURL.CertChainType {
+    /// The one-byte wire encoding of this code point.
+    var byte: Byte { Byte(rawValue) }
+}

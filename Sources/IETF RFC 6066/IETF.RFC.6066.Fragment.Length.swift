@@ -59,10 +59,13 @@ extension IETF.RFC.`6066`.Fragment.Length {
     public static let extensionType: IETF.RFC.`8446`.ExtensionType = .maxFragmentLength
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
+    ///
+    /// - Throws: ``IETF_RFC_8446/Extension/Data/Error``; the envelope accepts this
+    ///   body, so the error does not occur in practice.
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
-        // swift-format-ignore: NeverUseForceTry
-        // swiftlint:disable:next force_try
-        try! IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
+        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
+            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
+        }
     }
 }
 
@@ -80,7 +83,7 @@ extension IETF.RFC.`6066`.Fragment.Length: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
         let rawValue: UInt8
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             rawValue = try reader.byte()
             try reader.expectEnd()
         } catch {

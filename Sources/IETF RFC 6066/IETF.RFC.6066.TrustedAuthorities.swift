@@ -91,7 +91,7 @@ extension IETF.RFC.`6066`.TrustedAuthorities: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
         let block: [Byte]
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             block = try reader.vector16()
             try reader.expectEnd()
         } catch {
@@ -105,7 +105,7 @@ extension IETF.RFC.`6066`.TrustedAuthorities: Binary.Serializable {
         var authorities: [IETF.RFC.`6066`.TrustedAuthority] = []
         while !sub.isAtEnd {
             let rawType: UInt8
-            do {
+            do throws(IETF.RFC.`6066`.Wire.Error) {
                 rawType = try sub.byte()
             } catch {
                 throw .truncated
@@ -116,35 +116,35 @@ extension IETF.RFC.`6066`.TrustedAuthorities: Binary.Serializable {
                 authorities.append(.preAgreed)
 
             case IETF.RFC.`6066`.TrustedAuthority.IdentifierType.keySHA1Hash.rawValue:
-                let hash: [Byte]
-                do {
-                    hash = try sub.take(20)
+                let hash: IETF.RFC.`6066`.SHA1Hash
+                do throws(IETF.RFC.`6066`.Wire.Error) {
+                    hash = try IETF.RFC.`6066`.SHA1Hash(reading: &sub)
                 } catch {
                     throw .truncated
                 }
-                authorities.append(.keySHA1Hash(IETF.RFC.`6066`.SHA1Hash(__unchecked: (), rawValue: hash)))
+                authorities.append(.keySHA1Hash(hash))
 
             case IETF.RFC.`6066`.TrustedAuthority.IdentifierType.x509Name.rawValue:
                 let distinguishedName: [Byte]
-                do {
+                do throws(IETF.RFC.`6066`.Wire.Error) {
                     distinguishedName = try sub.vector16()
                 } catch {
                     throw .truncated
                 }
-                do {
+                do throws(IETF.RFC.`6066`.TrustedAuthority.DistinguishedName.Error) {
                     authorities.append(.x509Name(try IETF.RFC.`6066`.TrustedAuthority.DistinguishedName(rawValue: distinguishedName)))
                 } catch {
                     throw .invalidDistinguishedName(error)
                 }
 
             case IETF.RFC.`6066`.TrustedAuthority.IdentifierType.certSHA1Hash.rawValue:
-                let hash: [Byte]
-                do {
-                    hash = try sub.take(20)
+                let hash: IETF.RFC.`6066`.SHA1Hash
+                do throws(IETF.RFC.`6066`.Wire.Error) {
+                    hash = try IETF.RFC.`6066`.SHA1Hash(reading: &sub)
                 } catch {
                     throw .truncated
                 }
-                authorities.append(.certSHA1Hash(IETF.RFC.`6066`.SHA1Hash(__unchecked: (), rawValue: hash)))
+                authorities.append(.certSHA1Hash(hash))
 
             default:
                 throw .unknownIdentifierType(rawType)

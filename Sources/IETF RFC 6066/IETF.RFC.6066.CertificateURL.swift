@@ -69,7 +69,7 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(value.type.rawValue))
+        buffer.append(value.type.byte)
         var block: [Byte] = []
         for urlAndHash in value.urlAndHashList {
             URLAndHash.serialize(urlAndHash, into: &block)
@@ -84,7 +84,7 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
 
         let rawType: UInt8
         let block: [Byte]
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             rawType = try reader.byte()
             block = try reader.vector16()
             try reader.expectEnd()
@@ -98,8 +98,8 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
         var sub = IETF.RFC.`6066`.Wire.Reader(block)
         var urlAndHashList: [URLAndHash] = []
         while !sub.isAtEnd {
-            let fields: (url: [Byte], padding: UInt8, sha1Hash: [Byte])
-            do {
+            let fields: (url: [Byte], padding: UInt8, sha1Hash: IETF.RFC.`6066`.SHA1Hash)
+            do throws(IETF.RFC.`6066`.Wire.Error) {
                 fields = try sub.urlAndHashFields()
             } catch {
                 switch error {
@@ -110,9 +110,8 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
             guard fields.padding == URLAndHash.padding.bitPattern else {
                 throw .invalidPadding(fields.padding)
             }
-            let hash = IETF.RFC.`6066`.SHA1Hash(__unchecked: (), rawValue: fields.sha1Hash)
-            do {
-                urlAndHashList.append(try URLAndHash(url: fields.url, sha1Hash: hash))
+            do throws(URLAndHash.Error) {
+                urlAndHashList.append(try URLAndHash(url: fields.url, sha1Hash: fields.sha1Hash))
             } catch {
                 throw .invalidURLAndHash(error)
             }

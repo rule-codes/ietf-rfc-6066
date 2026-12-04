@@ -40,3 +40,8 @@ extension IETF.RFC.`6066`.ServerName.NameType {
     /// host_name (0) — the name is a `HostName`.
     public static let hostName = Self(__unchecked: (), rawValue: 0)
 }
+
+extension IETF.RFC.`6066`.ServerName.NameType {
+    /// The one-byte wire encoding of this code point.
+    var byte: Byte { Byte(rawValue) }
+}

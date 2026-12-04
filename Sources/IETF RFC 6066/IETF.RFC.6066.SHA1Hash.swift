@@ -35,7 +35,13 @@ extension IETF.RFC.`6066` {
             }
             self.init(__unchecked: (), rawValue: rawValue)
         }
+    }
+}
 
+extension IETF.RFC.`6066`.SHA1Hash {
+    /// Reads the 20 digest bytes of a fixed-width `SHA1Hash[20]` field.
+    init(reading reader: inout IETF.RFC.`6066`.Wire.Reader) throws(IETF.RFC.`6066`.Wire.Error) {
+        self.init(__unchecked: (), rawValue: try reader.take(20))
     }
 }
 

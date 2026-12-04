@@ -53,19 +53,21 @@ extension IETF.RFC.`6066` {
             }
             self.init(__unchecked: (), response: response)
         }
+    }
+}
 
-        /// The wire discriminator for this response — always `ocsp(1)`.
-        public var statusType: CertificateStatusType { .ocsp }
+extension IETF.RFC.`6066`.CertificateStatus {
+    /// The wire discriminator for this response — always `ocsp(1)`.
+    public var statusType: IETF.RFC.`6066`.CertificateStatusType { .ocsp }
 
-        /// The extension type carrying this response in TLS 1.3 (`status_request`).
-        public static let extensionType: IETF.RFC.`8446`.ExtensionType = .statusRequest
+    /// The extension type carrying this response in TLS 1.3 (`status_request`).
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .statusRequest
 
-        /// Wraps this response in a generic ``IETF_RFC_8446/Extension/Data`` envelope —
-        /// the TLS 1.3 `CertificateEntry` form (RFC 8446 Section 4.4.2.1).
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-                try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
-            }
+    /// Wraps this response in a generic ``IETF_RFC_8446/Extension/Data`` envelope —
+    /// the TLS 1.3 `CertificateEntry` form (RFC 8446 Section 4.4.2.1).
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
+            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
         }
     }
 }
@@ -75,7 +77,7 @@ extension IETF.RFC.`6066`.CertificateStatus: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(value.statusType.rawValue))
+        buffer.append(value.statusType.byte)
         IETF.RFC.`6066`.Wire.appendVector24(value.response, into: &buffer)
     }
 
@@ -86,7 +88,7 @@ extension IETF.RFC.`6066`.CertificateStatus: Binary.Serializable {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
 
         let statusType: UInt8
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             statusType = try reader.byte()
         } catch {
             throw .truncated
@@ -96,7 +98,7 @@ extension IETF.RFC.`6066`.CertificateStatus: Binary.Serializable {
         }
 
         let response: [Byte]
-        do {
+        do throws(IETF.RFC.`6066`.Wire.Error) {
             response = try reader.vector24()
             try reader.expectEnd()
         } catch {
