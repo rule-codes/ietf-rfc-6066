@@ -21,10 +21,13 @@ extension IETF.RFC.`6066`.ServerName.Error: CustomStringConvertible {
         switch self {
         case .unknownNameType(let rawValue):
             return "TLS server_name has unknown name_type \(rawValue) (only host_name(0) is defined)"
+
         case .invalidHostName(let error):
             return "TLS server_name has invalid host_name: \(error)"
+
         case .truncated:
             return "TLS server_name entry truncated"
+
         case .trailingData(let remaining):
             return "TLS server_name entry has \(remaining) trailing bytes"
         }

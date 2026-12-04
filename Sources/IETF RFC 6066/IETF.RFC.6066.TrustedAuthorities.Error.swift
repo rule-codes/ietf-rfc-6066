@@ -27,12 +27,16 @@ extension IETF.RFC.`6066`.TrustedAuthorities.Error: CustomStringConvertible {
         switch self {
         case .unknownIdentifierType(let rawValue):
             return "TLS trusted_ca_keys has unknown identifier_type \(rawValue)"
+
         case .invalidDistinguishedName(let error):
             return "TLS trusted_ca_keys has an invalid x509_name: \(error)"
+
         case .listTooLong(let length):
             return "TLS trusted_ca_keys list too long: \(length) bytes (max 65535)"
+
         case .truncated:
             return "TLS trusted_ca_keys truncated"
+
         case .trailingData(let remaining):
             return "TLS trusted_ca_keys has \(remaining) trailing bytes"
         }

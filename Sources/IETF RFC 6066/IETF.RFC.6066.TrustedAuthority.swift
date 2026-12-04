@@ -70,8 +70,10 @@ extension IETF.RFC.`6066`.TrustedAuthority: Binary.Serializable {
         switch value {
         case .preAgreed:
             break
+
         case .keySHA1Hash(let hash), .certSHA1Hash(let hash):
             IETF.RFC.`6066`.SHA1Hash.serialize(hash, into: &buffer)
+
         case .x509Name(let distinguishedName):
             DistinguishedName.serialize(distinguishedName, into: &buffer)
         }

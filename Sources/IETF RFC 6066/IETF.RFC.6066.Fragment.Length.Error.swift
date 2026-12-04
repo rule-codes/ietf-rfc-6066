@@ -20,8 +20,10 @@ extension IETF.RFC.`6066`.Fragment.Length.Error: CustomStringConvertible {
         switch self {
         case .unknownLength(let rawValue):
             return "TLS max_fragment_length has illegal value \(rawValue) (allowed: 1...4)"
+
         case .truncated:
             return "TLS max_fragment_length truncated"
+
         case .trailingData(let remaining):
             return "TLS max_fragment_length has \(remaining) trailing bytes"
         }

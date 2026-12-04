@@ -14,6 +14,7 @@ extension IETF.RFC.`6066`.TrustedAuthority.DistinguishedName.Error: CustomString
         switch self {
         case .empty:
             return "TLS trusted_ca_keys DistinguishedName cannot be empty"
+
         case .tooLong(let length):
             return "TLS trusted_ca_keys DistinguishedName too long: \(length) bytes (max 65535)"
         }

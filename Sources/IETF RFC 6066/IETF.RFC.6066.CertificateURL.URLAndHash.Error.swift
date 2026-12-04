@@ -14,6 +14,7 @@ extension IETF.RFC.`6066`.CertificateURL.URLAndHash.Error: CustomStringConvertib
         switch self {
         case .emptyURL:
             return "TLS CertificateURL url cannot be empty"
+
         case .urlTooLong(let length):
             return "TLS CertificateURL url too long: \(length) bytes (max 65535)"
         }
