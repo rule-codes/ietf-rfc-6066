@@ -22,7 +22,7 @@ extension IETF.RFC.`6066` {
 
 extension IETF.RFC.`6066`.ClientCertificateURL {
     /// The extension type for this payload (`client_certificate_url`).
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .clientCertificateURL
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .clientCertificateURL
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope
     /// with an empty `extension_data`.

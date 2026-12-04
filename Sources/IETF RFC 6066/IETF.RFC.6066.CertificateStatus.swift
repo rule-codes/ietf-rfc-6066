@@ -58,7 +58,7 @@ extension IETF.RFC.`6066` {
         public var statusType: CertificateStatusType { .ocsp }
 
         /// The extension type carrying this response in TLS 1.3 (`status_request`).
-        public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .statusRequest
+        public static let extensionType: IETF.RFC.`8446`.ExtensionType = .statusRequest
 
         /// Wraps this response in a generic ``IETF_RFC_8446/Extension/Data`` envelope —
         /// the TLS 1.3 `CertificateEntry` form (RFC 8446 Section 4.4.2.1).

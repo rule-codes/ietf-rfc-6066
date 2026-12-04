@@ -22,7 +22,7 @@ extension IETF.RFC.`6066`.HMAC {
 
 extension IETF.RFC.`6066`.HMAC.Truncated {
     /// The extension type for this payload (`truncated_hmac`).
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .truncatedHMAC
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .truncatedHMAC
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope
     /// with an empty `extension_data`.

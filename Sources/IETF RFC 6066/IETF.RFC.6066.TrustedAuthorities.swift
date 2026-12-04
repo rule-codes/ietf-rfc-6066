@@ -61,7 +61,7 @@ extension IETF.RFC.`6066`.TrustedAuthorities {
 
 extension IETF.RFC.`6066`.TrustedAuthorities {
     /// The extension type for this payload (`trusted_ca_keys`).
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .trustedCAKeys
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .trustedCAKeys
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
     ///

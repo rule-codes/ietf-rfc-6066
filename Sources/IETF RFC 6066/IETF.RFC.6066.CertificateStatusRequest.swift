@@ -47,7 +47,7 @@ extension IETF.RFC.`6066` {
         public var statusType: CertificateStatusType { .ocsp }
 
         /// The extension type for this payload (`status_request`).
-        public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .statusRequest
+        public static let extensionType: IETF.RFC.`8446`.ExtensionType = .statusRequest
 
         /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
         ///

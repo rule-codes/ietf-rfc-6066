@@ -1,6 +1,6 @@
 public import IETF_RFC_8446
 
-extension IETF.RFC.`8446`.Extension.ExtensionType {
+extension IETF.RFC.`8446`.ExtensionType {
     /// client_certificate_url (2) — RFC 6066 Section 5.
     ///
     /// Not carried forward by TLS 1.3 (RFC 8446 Section 4.2).

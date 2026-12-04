@@ -37,7 +37,7 @@ public import IETF_RFC
 /// contents), never the `extension_type` + length envelope. Use the
 /// `extensionData` accessor to lift a body into an
 /// ``IETF_RFC_8446/Extension/Data`` envelope with the correct
-/// ``IETF_RFC_8446/Extension/ExtensionType``.
+/// ``IETF_RFC_8446/ExtensionType``.
 ///
 /// ## Example
 ///

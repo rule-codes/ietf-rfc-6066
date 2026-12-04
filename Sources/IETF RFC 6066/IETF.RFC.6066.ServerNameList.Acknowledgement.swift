@@ -30,7 +30,7 @@ extension IETF.RFC.`6066`.ServerNameList {
 
 extension IETF.RFC.`6066`.ServerNameList.Acknowledgement {
     /// The extension type for this payload (`server_name`).
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .serverName
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .serverName
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope
     /// with an empty `extension_data`.

@@ -56,7 +56,7 @@ extension IETF.RFC.`6066`.Fragment.Length {
     }
 
     /// The extension type for this payload (`max_fragment_length`).
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .maxFragmentLength
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .maxFragmentLength
 
     /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope.
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
