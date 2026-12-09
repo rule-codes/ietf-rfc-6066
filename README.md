@@ -1,6 +1,6 @@
 # ietf-rfc-6066
 
-Use this package when you build or read the TLS extensions of RFC 6066, most often Server Name Indication, and need their exact bytes inside a TLS handshake. Start from `IETF.RFC.`6066`.ServerNameList` for the client's server name, or from `IETF.RFC.`6066`.MaxFragmentLength`, `IETF.RFC.`6066`.CertificateStatusRequest`, `IETF.RFC.`6066`.TrustedAuthorities` or `IETF.RFC.`6066`.CertificateURL` for the other extensions. Each one wraps into the extension envelope of swift-rfc-8446 through its `extensionData`.
+Use this package when you build or read the TLS extensions of RFC 6066, most often Server Name Indication, and need their exact bytes inside a TLS handshake. Start from `IETF.RFC.`6066`.ServerNameList` for the client's server name, or from `IETF.RFC.`6066`.MaxFragmentLength`, `IETF.RFC.`6066`.CertificateStatusRequest`, `IETF.RFC.`6066`.TrustedAuthorities` or `IETF.RFC.`6066`.CertificateURL` for the other extensions. Each one wraps into the extension envelope of ietf-rfc-8446 through its `extensionData`.
 
 ## Laws
 
