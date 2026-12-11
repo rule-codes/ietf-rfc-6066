@@ -9,8 +9,6 @@ extension `IETF.RFC.6066.ServerNameList.Acknowledgement Tests` {
     @Suite struct Unit {
         @Test
         func `Serializes to an empty body`() {
-            // RFC 6066 §3: "The 'extension_data' field of this extension SHALL be
-            // empty." — the server's response (EncryptedExtensions in TLS 1.3).
             let ack = IETF.RFC.`6066`.ServerNameList.Acknowledgement()
             #expect(ack.bytes.isEmpty)
         }
@@ -21,7 +19,6 @@ extension `IETF.RFC.6066.ServerNameList.Acknowledgement Tests` {
             #expect(ext.type == .serverName)
             #expect(ext.data.isEmpty)
 
-            // extension_type (0x0000) | extension_data length (0)
             let expected: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x00), Byte(0x00)]
             #expect(ext.bytes == expected)
         }

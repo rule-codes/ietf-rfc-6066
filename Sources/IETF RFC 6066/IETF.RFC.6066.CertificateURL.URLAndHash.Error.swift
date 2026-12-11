@@ -1,10 +1,7 @@
 extension IETF.RFC.`6066`.CertificateURL.URLAndHash {
-    /// Errors raised when creating a `URLAndHash`.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `url` is bounded `<1..2^16-1>`; it cannot be empty.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case emptyURL
 
-        /// `url` is bounded `<1..2^16-1>`; it cannot exceed 65535 bytes.
         case urlTooLong(_ length: Int)
     }
 }

@@ -1,23 +1,15 @@
 extension IETF.RFC.`6066`.CertificateURL {
-    /// Errors raised when creating or parsing a `CertificateURL`.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `url_and_hash_list` is bounded `<1..2^16-1>`; it cannot be empty.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case emptyList
 
-        /// `url_and_hash_list` is bounded `<1..2^16-1>`; its encoding cannot
-        /// exceed 65535 bytes.
         case listTooLong(_ length: Int)
 
-        /// RFC 6066 Section 5: "The 'padding' byte MUST be 0x01."
         case invalidPadding(_ rawValue: UInt8)
 
-        /// An entry failed ``IETF_RFC_6066/CertificateURL/URLAndHash`` validation.
         case invalidURLAndHash(_ error: IETF.RFC.`6066`.CertificateURL.URLAndHash.Error)
 
-        /// The input ended before the message was complete.
         case truncated
 
-        /// Bytes remained after the message.
         case trailingData(_ remaining: Int)
     }
 }

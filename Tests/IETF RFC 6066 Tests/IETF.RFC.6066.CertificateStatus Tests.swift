@@ -27,8 +27,6 @@ extension `IETF.RFC.6066.CertificateStatus Tests` {
 
         @Test
         func `Wraps into the TLS 1.3 status_request extension`() throws {
-            // RFC 8446 §4.4.2.1 carries this structure as the CertificateEntry's
-            // status_request extension_data.
             let status = try IETF.RFC.`6066`.CertificateStatus(response: [Byte(0xDE), Byte(0xAD)])
             let ext = try status.extensionData
 

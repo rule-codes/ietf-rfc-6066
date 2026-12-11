@@ -43,8 +43,6 @@ extension `IETF.RFC.6066.Host.Name Tests` {
 
         @Test
         func `Rejects trailing dot`() {
-            // RFC 6066 §3: "represented as a byte string using ASCII encoding
-            // without a trailing dot".
             #expect(throws: IETF.RFC.`6066`.Host.Name.Error.trailingDot) {
                 try IETF.RFC.`6066`.Host.Name("example.com.")
             }
@@ -52,8 +50,6 @@ extension `IETF.RFC.6066.Host.Name Tests` {
 
         @Test
         func `Rejects non-ASCII bytes`() {
-            // U+00E4 encodes as 0xC3 0xA4 in UTF-8 — internationalized names must
-            // be A-label (Punycode) encoded before they reach HostName.
             #expect(throws: IETF.RFC.`6066`.Host.Name.Error.nonASCII) {
                 try IETF.RFC.`6066`.Host.Name("exämple.com")
             }

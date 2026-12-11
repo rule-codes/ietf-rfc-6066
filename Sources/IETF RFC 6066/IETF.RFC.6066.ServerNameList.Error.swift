@@ -1,31 +1,17 @@
 extension IETF.RFC.`6066`.ServerNameList {
-    /// Errors raised when creating or parsing a `server_name` payload.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `server_name_list` is bounded `<1..2^16-1>`; it cannot be empty.
-        ///
-        /// The server's empty *response* body is a different structure —
-        /// ``IETF_RFC_6066/ServerNameList/Acknowledgement``.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case empty
 
-        /// RFC 6066 Section 3: "The ServerNameList MUST NOT contain more than one
-        /// name of the same name_type."
         case duplicateNameType(_ nameType: IETF.RFC.`6066`.ServerName.NameType)
 
-        /// `server_name_list` is bounded `<1..2^16-1>`; its encoding cannot
-        /// exceed 65535 bytes.
         case listTooLong(_ length: Int)
 
-        /// An entry carried a `name_type` other than `host_name(0)`, which has no
-        /// parseable length.
         case unknownNameType(_ rawValue: UInt8)
 
-        /// An entry's `host_name` failed ``IETF_RFC_6066/Host/Name`` validation.
         case invalidHostName(_ error: IETF.RFC.`6066`.Host.Name.Error)
 
-        /// The input ended before the list was complete.
         case truncated
 
-        /// Bytes remained after the list.
         case trailingData(_ remaining: Int)
     }
 }

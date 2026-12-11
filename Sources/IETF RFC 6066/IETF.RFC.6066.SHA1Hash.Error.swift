@@ -1,7 +1,5 @@
 extension IETF.RFC.`6066`.SHA1Hash {
-    /// Errors raised when creating a `SHA1Hash`.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `SHA1Hash[20]` is a fixed-width 20-byte vector.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case invalidLength(_ length: Int)
     }
 }

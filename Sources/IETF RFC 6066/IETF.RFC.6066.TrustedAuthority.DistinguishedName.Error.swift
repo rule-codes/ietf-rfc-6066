@@ -1,10 +1,7 @@
 extension IETF.RFC.`6066`.TrustedAuthority.DistinguishedName {
-    /// Errors raised when creating a `DistinguishedName`.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `DistinguishedName` is bounded `<1..2^16-1>`; it cannot be empty.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case empty
 
-        /// `DistinguishedName` is bounded `<1..2^16-1>`; it cannot exceed 65535 bytes.
         case tooLong(_ length: Int)
     }
 }

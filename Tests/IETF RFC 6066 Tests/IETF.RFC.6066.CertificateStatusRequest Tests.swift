@@ -10,7 +10,6 @@ extension `IETF.RFC.6066.CertificateStatusRequest Tests` {
     @Suite struct Unit {
         @Test
         func `Empty OCSP request serializes byte-for-byte`() throws {
-            // status_type (ocsp=1) | responder_id_list length (0) | request_extensions length (0)
             let request = IETF.RFC.`6066`.CertificateStatusRequest()
             let expected: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x00), Byte(0x00), Byte(0x00)]
 
@@ -30,7 +29,6 @@ extension `IETF.RFC.6066.CertificateStatusRequest Tests` {
                 )
             )
 
-            // status_type | responder_id_list<4> { ResponderID<2> AA BB } | Extensions<1> CC
             let expected: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x04), Byte(0x00), Byte(0x02), Byte(0xAA), Byte(0xBB), Byte(0x00), Byte(0x01), Byte(0xCC)]
             #expect(request.bytes == expected)
         }
@@ -73,7 +71,6 @@ extension `IETF.RFC.6066.CertificateStatusRequest Tests` {
 
         @Test
         func `Rejects an empty ResponderID when decoding`() {
-            // status_type | responder_id_list<2> { ResponderID<0> } | Extensions<0>
             let bytes: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x02), Byte(0x00), Byte(0x00), Byte(0x00), Byte(0x00)]
             #expect(
                 throws: IETF.RFC.`6066`.CertificateStatusRequest.Error.invalidRequest(.emptyResponderID)

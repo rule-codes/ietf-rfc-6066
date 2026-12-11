@@ -26,7 +26,6 @@ extension `IETF.RFC.6066.TrustedAuthorities Tests` {
                 trustedAuthoritiesList: [.preAgreed, .x509Name(distinguishedName)]
             )
 
-            // list length (6) | pre_agreed(0) | x509_name(2) | DN length (2) | 30 00
             let expected: [Byte] = [Byte(0x00), Byte(0x06), Byte(0x00), Byte(0x02), Byte(0x00), Byte(0x02), Byte(0x30), Byte(0x00)]
             #expect(value.bytes == expected)
         }
@@ -73,7 +72,6 @@ extension `IETF.RFC.6066.TrustedAuthorities Tests` {
 
         @Test
         func `Rejects an empty x509_name when decoding`() {
-            // list length (3) | x509_name(2) | DN length (0)
             let bytes: [Byte] = [Byte(0x00), Byte(0x03), Byte(0x02), Byte(0x00), Byte(0x00)]
             #expect(throws: IETF.RFC.`6066`.TrustedAuthorities.Error.invalidDistinguishedName(.empty)) {
                 try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)
@@ -99,7 +97,6 @@ extension `IETF.RFC.6066.TrustedAuthorities Tests` {
 
         @Test
         func `Rejects an unknown identifier type`() {
-            // list length (1) | identifier_type (4 — undefined)
             let bytes: [Byte] = [Byte(0x00), Byte(0x01), Byte(0x04)]
             #expect(throws: IETF.RFC.`6066`.TrustedAuthorities.Error.unknownIdentifierType(4)) {
                 try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)
@@ -108,7 +105,6 @@ extension `IETF.RFC.6066.TrustedAuthorities Tests` {
 
         @Test
         func `Rejects a truncated hash`() {
-            // list length (3) | key_sha1_hash(1) | only 2 of the 20 hash bytes
             let bytes: [Byte] = [Byte(0x00), Byte(0x03), Byte(0x01), Byte(0xAB), Byte(0xCD)]
             #expect(throws: IETF.RFC.`6066`.TrustedAuthorities.Error.truncated) {
                 try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)

@@ -7,10 +7,8 @@ import Testing
 enum `IETF.RFC.6066.CertificateURL Tests` {}
 
 extension `IETF.RFC.6066.CertificateURL Tests` {
-    /// "http://x" — the URL used by the byte-exact vector.
     static let url: [Byte] = [Byte(0x68), Byte(0x74), Byte(0x74), Byte(0x70), Byte(0x3A), Byte(0x2F), Byte(0x2F), Byte(0x78)]
 
-    /// A 20-byte SHA-1 digest stand-in.
     static let hash: [Byte] = Array(repeating: Byte(0xCD), count: 20)
 }
 
@@ -27,7 +25,6 @@ extension `IETF.RFC.6066.CertificateURL Tests` {
                 urlAndHashList: [entry]
             )
 
-            // type (0) | list length (31) | url<8> | padding (0x01) | SHA1Hash[20]
             let expected: [Byte] =
                 [Byte(0x00), Byte(0x00), Byte(0x1F), Byte(0x00), Byte(0x08)] + `IETF.RFC.6066.CertificateURL Tests`.url + [Byte(0x01)] + `IETF.RFC.6066.CertificateURL Tests`.hash
             #expect(message.bytes == expected)
@@ -54,7 +51,6 @@ extension `IETF.RFC.6066.CertificateURL Tests` {
 
         @Test
         func `Rejects a padding byte other than 0x01`() {
-            // RFC 6066 §5: "The 'padding' byte MUST be 0x01."
             let bytes: [Byte] =
                 [Byte(0x00), Byte(0x00), Byte(0x1F), Byte(0x00), Byte(0x08)] + `IETF.RFC.6066.CertificateURL Tests`.url + [Byte(0x00)] + `IETF.RFC.6066.CertificateURL Tests`.hash
             #expect(throws: IETF.RFC.`6066`.CertificateURL.Error.invalidPadding(0)) {

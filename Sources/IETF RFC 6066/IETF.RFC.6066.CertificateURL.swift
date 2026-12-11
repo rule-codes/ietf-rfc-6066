@@ -1,42 +1,11 @@
 public import Binary
 
 extension IETF.RFC.`6066` {
-    /// The `CertificateURL` handshake message body (handshake type 21).
-    ///
-    /// ## Wire Format
-    ///
-    /// ```
-    /// struct {
-    ///     CertChainType type;
-    ///     URLAndHash url_and_hash_list<1..2^16-1>;
-    /// } CertificateURL;
-    /// ```
-    ///
-    /// Sent by a client that negotiated ``IETF_RFC_6066/ClientCertificateURL`` in
-    /// place of its Certificate message: the certificates live at the URLs, and
-    /// each is pinned by a SHA-1 hash.
-    ///
-    /// ## Not an Extension
-    ///
-    /// Unlike the other types in this package this is a **handshake message
-    /// body**, not an `extension_data` payload — it has no `extensionData`
-    /// accessor. The handshake framing (msg_type + `uint24` length) belongs to
-    /// the TLS version in play (RFC 5246 Section 7.4 for TLS 1.2); this type
-    /// models only the body.
-    ///
-    /// ## TLS 1.3
-    ///
-    /// TLS 1.3 does not carry `client_certificate_url` (RFC 8446 Section 4.2),
-    /// so this message never appears in a TLS 1.3 handshake. It is defined here
-    /// for TLS 1.2 peers and specification completeness.
-    public struct CertificateURL: Sendable, Hashable {
-        /// How the objects at the URLs are packaged.
+    @frozen public struct CertificateURL: Sendable, Hashable {
         public let type: CertChainType
 
-        /// The URLs and their SHA-1 hashes (at least one).
         public let urlAndHashList: [URLAndHash]
 
-        /// Creates a `CertificateURL` body WITHOUT validation.
         init(__unchecked: Void, type: CertChainType, urlAndHashList: [URLAndHash]) {
             self.type = type
             self.urlAndHashList = urlAndHashList
@@ -45,13 +14,6 @@ extension IETF.RFC.`6066` {
 }
 
 extension IETF.RFC.`6066`.CertificateURL {
-    /// Creates a `CertificateURL` body.
-    ///
-    /// - Parameters:
-    ///   - type: How the objects at the URLs are packaged.
-    ///   - urlAndHashList: The URLs and hashes (`<1..2^16-1>` — at least one).
-    /// - Throws: ``Error/emptyList`` if `urlAndHashList` is empty, or
-    ///   ``Error/listTooLong(_:)`` if its encoding exceeds 65535 bytes.
     public init(type: CertChainType, urlAndHashList: [URLAndHash]) throws(Error) {
         guard !urlAndHashList.isEmpty else {
             throw Error.emptyList
@@ -77,7 +39,6 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
         IETF.RFC.`6066`.Wire.appendVector16(block, into: &buffer)
     }
 
-    /// Parses a `CertificateURL` handshake message body.
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))

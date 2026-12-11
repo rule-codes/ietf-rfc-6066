@@ -35,7 +35,6 @@ extension `IETF.RFC.6066.ServerName Tests` {
     @Suite struct `Edge Case` {
         @Test
         func `Rejects unknown name_type`() {
-            // name_type = 1 (undefined), then a 1-byte name.
             let bytes: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x01), Byte(0x61)]
             #expect(throws: IETF.RFC.`6066`.ServerName.Error.unknownNameType(1)) {
                 try IETF.RFC.`6066`.ServerName(binary: bytes)

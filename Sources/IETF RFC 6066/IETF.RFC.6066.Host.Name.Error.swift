@@ -1,23 +1,15 @@
 extension IETF.RFC.`6066`.Host.Name {
-    /// Errors raised when creating or parsing a hostname.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `HostName` is bounded `<1..2^16-1>`; it cannot be empty.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case empty
 
-        /// `HostName` is bounded `<1..2^16-1>`; it cannot exceed 65535 bytes.
         case tooLong(_ length: Int)
 
-        /// RFC 6066 Section 3: the hostname is "represented as a byte string
-        /// using ASCII encoding".
         case nonASCII
 
-        /// RFC 6066 Section 3: the hostname is represented "without a trailing dot".
         case trailingDot
 
-        /// The input ended before the hostname vector was complete.
         case truncated
 
-        /// Bytes remained after the hostname vector.
         case trailingData(_ remaining: Int)
     }
 }

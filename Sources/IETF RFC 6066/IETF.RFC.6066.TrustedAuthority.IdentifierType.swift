@@ -1,24 +1,11 @@
 extension IETF.RFC.`6066`.TrustedAuthority {
-    /// `IdentifierType`, the discriminator of the `TrustedAuthority` variant.
-    ///
-    /// ```
-    /// enum {
-    ///     pre_agreed(0), key_sha1_hash(1), x509_name(2),
-    ///     cert_sha1_hash(3), (255)
-    /// } IdentifierType;
-    /// ```
-    ///
-    /// Each variant has a different (and, for `pre_agreed`, zero) length, so an
-    /// unrecognized code point cannot be skipped: parsing one fails with
-    /// ``IETF_RFC_6066/TrustedAuthorities/Error/unknownIdentifierType(_:)``.
-    public struct IdentifierType: RawRepresentable, Sendable, Hashable, Codable {
+    @frozen public struct IdentifierType: RawRepresentable, Sendable, Hashable, Codable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {
             self.rawValue = rawValue
         }
 
-        /// Creates an IdentifierType WITHOUT validation.
         init(__unchecked: Void, rawValue: UInt8) {
             self.rawValue = rawValue
         }
@@ -39,20 +26,15 @@ extension IETF.RFC.`6066`.TrustedAuthority.IdentifierType: CustomStringConvertib
 
 extension IETF.RFC.`6066`.TrustedAuthority.IdentifierType {
 
-    /// pre_agreed (0) — no identifier is supplied; the CA is known out of band.
     public static let preAgreed = Self(__unchecked: (), rawValue: 0)
 
-    /// key_sha1_hash (1) — SHA-1 hash of the CA's `SubjectPublicKeyInfo`.
     public static let keySHA1Hash = Self(__unchecked: (), rawValue: 1)
 
-    /// x509_name (2) — the CA's DER-encoded X.509 `DistinguishedName`.
     public static let x509Name = Self(__unchecked: (), rawValue: 2)
 
-    /// cert_sha1_hash (3) — SHA-1 hash of the CA's DER certificate.
     public static let certSHA1Hash = Self(__unchecked: (), rawValue: 3)
 }
 
 extension IETF.RFC.`6066`.TrustedAuthority.IdentifierType {
-    /// The one-byte wire encoding of this code point.
     var byte: Byte { Byte(rawValue) }
 }

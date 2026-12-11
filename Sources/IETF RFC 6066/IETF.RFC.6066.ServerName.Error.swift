@@ -1,17 +1,11 @@
 extension IETF.RFC.`6066`.ServerName {
-    /// Errors raised when parsing a `ServerName` entry.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// The `name_type` discriminator is not `host_name(0)`, so the `name`
-        /// variant has no known length and cannot be read.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case unknownNameType(_ rawValue: UInt8)
 
-        /// The `host_name` body failed ``IETF_RFC_6066/Host/Name`` validation.
         case invalidHostName(_ error: IETF.RFC.`6066`.Host.Name.Error)
 
-        /// The input ended before the entry was complete.
         case truncated
 
-        /// Bytes remained after the entry.
         case trailingData(_ remaining: Int)
     }
 }

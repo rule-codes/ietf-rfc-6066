@@ -1,18 +1,11 @@
 extension IETF.RFC.`6066`.CertificateStatusRequest {
-    /// Errors raised when parsing a `status_request` payload.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// The `status_type` discriminator is not `ocsp(1)`, so the `request`
-        /// variant has no known length and cannot be read.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case unsupportedStatusType(_ rawValue: UInt8)
 
-        /// The request failed
-        /// ``IETF_RFC_6066/CertificateStatusRequest/OCSPStatusRequest`` validation.
         case invalidRequest(_ error: IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest.Error)
 
-        /// The input ended before the request was complete.
         case truncated
 
-        /// Bytes remained after the request.
         case trailingData(_ remaining: Int)
     }
 }

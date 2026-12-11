@@ -2,41 +2,14 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066`.ServerNameList {
-    /// The server's `server_name` response body — **empty**.
-    ///
-    /// RFC 6066 Section 3:
-    ///
-    /// > the server SHALL include an extension of type "server_name" in the
-    /// > (extended) server hello. The "extension_data" field of this extension
-    /// > SHALL be empty.
-    ///
-    /// In TLS 1.3 the acknowledgement travels in EncryptedExtensions rather than
-    /// ServerHello (RFC 8446 Section 4.2), but the body is the same: zero bytes.
-    /// This type exists so that empty body is *representable and round-trippable*
-    /// — ``IETF_RFC_6066/ServerNameList`` cannot model it, since `server_name_list` is
-    /// bounded `<1..2^16-1>` and an empty list is not the same wire form as an
-    /// empty extension body.
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// let encryptedExtensions = [try IETF_RFC_6066.ServerNameList.Acknowledgement().extensionData]
-    /// ```
-    public struct Acknowledgement: Sendable, Hashable {
-        /// Creates the empty acknowledgement body.
+    @frozen public struct Acknowledgement: Sendable, Hashable {
         public init() {}
     }
 }
 
 extension IETF.RFC.`6066`.ServerNameList.Acknowledgement {
-    /// The extension type for this payload (`server_name`).
     public static let extensionType: IETF.RFC.`8446`.ExtensionType = .serverName
 
-    /// Wraps this payload in a generic ``IETF_RFC_8446/Extension/Data`` envelope
-    /// with an empty `extension_data`.
-    ///
-    /// - Throws: ``IETF_RFC_8446/Extension/Data/Error``; the envelope accepts this
-    ///   body, so the error does not occur in practice.
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
         get throws(IETF.RFC.`8446`.Extension.Data.Error) {
             try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: [])
@@ -45,14 +18,12 @@ extension IETF.RFC.`6066`.ServerNameList.Acknowledgement {
 }
 
 extension IETF.RFC.`6066`.ServerNameList.Acknowledgement: Binary.Serializable {
-    /// Appends nothing: the acknowledgement body is empty.
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
     }
 
-    /// Parses the server's `server_name` response body, which must be empty.
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         guard bytes.isEmpty else {

@@ -37,7 +37,6 @@ extension `IETF.RFC.6066.Fragment.Length Tests` {
     @Suite struct `Edge Case` {
         @Test
         func `Rejects an illegal code point`() {
-            // RFC 6066 §4 allows only 1...4; anything else is illegal_parameter.
             let bytes: [Byte] = [Byte(0x05)]
             #expect(throws: IETF.RFC.`6066`.Fragment.Length.Error.unknownLength(5)) {
                 try IETF.RFC.`6066`.Fragment.Length(binary: bytes)

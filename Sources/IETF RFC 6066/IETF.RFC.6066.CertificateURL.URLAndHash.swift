@@ -1,42 +1,16 @@
 public import Binary
 
 extension IETF.RFC.`6066`.CertificateURL {
-    /// One URL of a `CertificateURL` message, with the SHA-1 hash of the object
-    /// it points at.
-    ///
-    /// ## Wire Format
-    ///
-    /// ```
-    /// struct {
-    ///     opaque url<1..2^16-1>;
-    ///     uint8 padding;
-    ///     opaque SHA1Hash[20];
-    /// } URLAndHash;
-    /// ```
-    ///
-    /// RFC 6066 Section 5: "The 'padding' byte MUST be 0x01." It is a fixed
-    /// constant, not data, so it is not stored — ``Padding`` is written on
-    /// serialization and checked on parse
-    /// (``IETF_RFC_6066/CertificateURL/Error/invalidPadding(_:)``).
-    public struct URLAndHash: Sendable, Hashable {
-        /// The URL of the certificate (or PkiPath chain), 1...65535 bytes.
+    @frozen public struct URLAndHash: Sendable, Hashable {
         public let url: [Byte]
 
-        /// The SHA-1 hash of the DER object at ``url``.
         public let sha1Hash: IETF.RFC.`6066`.SHA1Hash
 
-        /// Creates a URL/hash pair WITHOUT validation.
         init(__unchecked: Void, url: [Byte], sha1Hash: IETF.RFC.`6066`.SHA1Hash) {
             self.url = url
             self.sha1Hash = sha1Hash
         }
 
-        /// Creates a URL/hash pair.
-        ///
-        /// - Parameters:
-        ///   - url: The URL bytes (`opaque url<1..2^16-1>`).
-        ///   - sha1Hash: The SHA-1 hash of the object at `url`.
-        /// - Throws: ``Error`` if the URL is empty or exceeds 65535 bytes.
         public init(url: [Byte], sha1Hash: IETF.RFC.`6066`.SHA1Hash) throws(Error) {
             guard !url.isEmpty else {
                 throw Error.emptyURL
@@ -50,7 +24,6 @@ extension IETF.RFC.`6066`.CertificateURL {
 }
 
 extension IETF.RFC.`6066`.CertificateURL.URLAndHash {
-    /// The mandatory `padding` byte value (0x01).
     public static let padding: Byte = Byte(0x01)
 }
 
@@ -66,10 +39,6 @@ extension IETF.RFC.`6066`.CertificateURL.URLAndHash: Binary.Serializable {
 }
 
 extension IETF.RFC.`6066`.Wire.Reader {
-    /// Reads the raw fields of one `URLAndHash` from the cursor.
-    ///
-    /// Padding validation is the caller's job — the reader deals only in
-    /// presentation-language forms.
     mutating func urlAndHashFields() throws(IETF.RFC.`6066`.Wire.Error)
         -> (url: [Byte], padding: UInt8, sha1Hash: IETF.RFC.`6066`.SHA1Hash)
     {

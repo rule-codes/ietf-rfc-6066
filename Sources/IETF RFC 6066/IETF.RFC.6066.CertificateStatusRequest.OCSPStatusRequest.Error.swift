@@ -1,17 +1,11 @@
 extension IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest {
-    /// Errors raised when creating an `OCSPStatusRequest`.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `ResponderID` is bounded `<1..2^16-1>`; it cannot be empty.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case emptyResponderID
 
-        /// `ResponderID` is bounded `<1..2^16-1>`; it cannot exceed 65535 bytes.
         case responderIDTooLong(_ length: Int)
 
-        /// `responder_id_list` is bounded `<0..2^16-1>`; its encoding cannot
-        /// exceed 65535 bytes.
         case responderIDListTooLong(_ length: Int)
 
-        /// `Extensions` is bounded `<0..2^16-1>`; it cannot exceed 65535 bytes.
         case requestExtensionsTooLong(_ length: Int)
     }
 }

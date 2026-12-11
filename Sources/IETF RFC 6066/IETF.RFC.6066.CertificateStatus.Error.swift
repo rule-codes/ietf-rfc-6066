@@ -1,20 +1,13 @@
 extension IETF.RFC.`6066`.CertificateStatus {
-    /// Errors raised when creating or parsing a `CertificateStatus`.
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// `OCSPResponse` is bounded `<1..2^24-1>`; it cannot be empty.
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case emptyResponse
 
-        /// `OCSPResponse` is bounded `<1..2^24-1>`; it cannot exceed 16777215 bytes.
         case responseTooLong(_ length: Int)
 
-        /// The `status_type` discriminator is not `ocsp(1)`, so the `response`
-        /// variant has no known length and cannot be read.
         case unsupportedStatusType(_ rawValue: UInt8)
 
-        /// The input ended before the response was complete.
         case truncated
 
-        /// Bytes remained after the response.
         case trailingData(_ remaining: Int)
     }
 }
