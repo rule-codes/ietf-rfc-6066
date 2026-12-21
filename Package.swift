@@ -44,7 +44,7 @@ let package = Package(
             name: "IETF RFC 6066 Standard Library Integration",
             dependencies: [
                 .target(name: "IETF RFC 6066"),
-                .product(name: "Byte", package: "byte"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Byte"])),
             ]
         ),
         .testTarget(
