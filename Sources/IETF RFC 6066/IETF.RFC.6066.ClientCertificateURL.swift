@@ -8,7 +8,7 @@ extension IETF.RFC.`6066` {
 }
 
 extension IETF.RFC.`6066`.ClientCertificateURL {
-    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .clientCertificateURL
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = IETF.RFC.`6066`.ExtensionType.clientCertificateURL
 
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
         get throws(IETF.RFC.`8446`.Extension.Data.Error) {

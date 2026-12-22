@@ -14,7 +14,7 @@ extension `IETF.RFC.6066.TrustedAuthorities Tests` {
             let expected: [Byte] = [Byte(0x00), Byte(0x00)]
 
             #expect(value.bytes == expected)
-            #expect(try value.extensionData.type == .trustedCAKeys)
+            #expect(try value.extensionData.type == IETF.RFC.`6066`.ExtensionType.trustedCAKeys)
         }
 
         @Test

@@ -12,7 +12,7 @@ extension `IETF.RFC.6066.ClientCertificateURL Tests` {
         func `Serializes to an empty body`() throws {
             let value = IETF.RFC.`6066`.ClientCertificateURL()
             #expect(value.bytes.isEmpty)
-            #expect(try value.extensionData.type == .clientCertificateURL)
+            #expect(try value.extensionData.type == IETF.RFC.`6066`.ExtensionType.clientCertificateURL)
             #expect(try value.extensionData.data.isEmpty)
         }
 

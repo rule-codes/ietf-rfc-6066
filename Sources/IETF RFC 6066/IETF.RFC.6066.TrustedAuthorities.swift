@@ -26,7 +26,7 @@ extension IETF.RFC.`6066`.TrustedAuthorities {
 }
 
 extension IETF.RFC.`6066`.TrustedAuthorities {
-    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .trustedCAKeys
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = IETF.RFC.`6066`.ExtensionType.trustedCAKeys
 
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
         get throws(IETF.RFC.`8446`.Extension.Data.Error) {

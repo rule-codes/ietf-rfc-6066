@@ -8,7 +8,7 @@ extension IETF.RFC.`6066`.HMAC {
 }
 
 extension IETF.RFC.`6066`.HMAC.Truncated {
-    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .truncatedHMAC
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = IETF.RFC.`6066`.ExtensionType.truncatedHMAC
 
     public var extensionData: IETF.RFC.`8446`.Extension.Data {
         get throws(IETF.RFC.`8446`.Extension.Data.Error) {
