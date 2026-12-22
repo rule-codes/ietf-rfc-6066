@@ -40,11 +40,11 @@ extension IETF.RFC.`6066`.TrustedAuthorities: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+        let length = value.trustedAuthoritiesList.reduce(0) { $0 + $1.encodedLength }
+        UInt16(length).bytes(into: &buffer, endianness: .big)
         for authority in value.trustedAuthoritiesList {
-            IETF.RFC.`6066`.TrustedAuthority.serialize(authority, into: &block)
+            IETF.RFC.`6066`.TrustedAuthority.serialize(authority, into: &buffer)
         }
-        IETF.RFC.`6066`.Wire.appendVector16(block, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)

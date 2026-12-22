@@ -46,11 +46,11 @@ extension IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest: Binary.Ser
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+        let listLength = value.responderIDList.reduce(0) { $0 + 2 + $1.count }
+        UInt16(listLength).bytes(into: &buffer, endianness: .big)
         for responderID in value.responderIDList {
-            IETF.RFC.`6066`.Wire.appendVector16(responderID, into: &block)
+            IETF.RFC.`6066`.Wire.appendVector16(responderID, into: &buffer)
         }
-        IETF.RFC.`6066`.Wire.appendVector16(block, into: &buffer)
         IETF.RFC.`6066`.Wire.appendVector16(value.requestExtensions, into: &buffer)
     }
 }
