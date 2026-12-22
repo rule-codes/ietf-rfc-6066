@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066`.Fragment {
-    @frozen public enum Length: UInt8, Sendable, Hashable, CaseIterable {
+    @frozen public enum Length: UInt8, Hashable, CaseIterable {
         case bytes512 = 1
 
         case bytes1024 = 2

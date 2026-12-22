@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.Host.Name {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case empty
 
         case tooLong(_ length: Int)
@@ -37,3 +37,5 @@ extension IETF.RFC.`6066`.Host.Name.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.Host.Name.Error: Swift.Hashable {}

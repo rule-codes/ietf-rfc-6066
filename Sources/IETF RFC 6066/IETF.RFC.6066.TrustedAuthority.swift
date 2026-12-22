@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6066` {
-    @frozen public enum TrustedAuthority: Sendable, Hashable {
+    @frozen public enum TrustedAuthority: Hashable {
         case preAgreed
 
         case keySHA1Hash(SHA1Hash)

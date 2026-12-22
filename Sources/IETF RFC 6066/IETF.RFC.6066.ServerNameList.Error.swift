@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.ServerNameList {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case empty
 
         case duplicateNameType(_ nameType: IETF.RFC.`6066`.ServerName.NameType)
@@ -42,3 +42,5 @@ extension IETF.RFC.`6066`.ServerNameList.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.ServerNameList.Error: Swift.Hashable {}

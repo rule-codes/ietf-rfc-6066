@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.ServerNameList.Acknowledgement {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case trailingData(_ remaining: Int)
     }
 }
@@ -12,3 +12,5 @@ extension IETF.RFC.`6066`.ServerNameList.Acknowledgement.Error: CustomStringConv
         }
     }
 }
+
+extension IETF.RFC.`6066`.ServerNameList.Acknowledgement.Error: Swift.Hashable {}

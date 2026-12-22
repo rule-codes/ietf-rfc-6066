@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.ServerName {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case unknownNameType(_ rawValue: UInt8)
 
         case invalidHostName(_ error: IETF.RFC.`6066`.Host.Name.Error)
@@ -27,3 +27,5 @@ extension IETF.RFC.`6066`.ServerName.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.ServerName.Error: Swift.Hashable {}

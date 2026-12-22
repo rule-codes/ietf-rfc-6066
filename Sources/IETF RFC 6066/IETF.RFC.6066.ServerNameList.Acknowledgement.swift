@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066`.ServerNameList {
-    @frozen public struct Acknowledgement: Sendable, Hashable {
+    @frozen public struct Acknowledgement: Hashable {
         public init() {}
     }
 }

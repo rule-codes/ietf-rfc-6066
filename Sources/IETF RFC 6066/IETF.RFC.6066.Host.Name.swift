@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6066`.Host {
-    @frozen public struct Name: Sendable, Hashable {
+    @frozen public struct Name: Hashable {
         public let rawValue: [Byte]
 
         init(__unchecked: Void, rawValue: [Byte]) {

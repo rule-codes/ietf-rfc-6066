@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066` {
-    @frozen public struct CertificateStatusRequest: Sendable, Hashable {
+    @frozen public struct CertificateStatusRequest: Hashable {
         public let request: OCSPStatusRequest
 
         public init(request: OCSPStatusRequest) {

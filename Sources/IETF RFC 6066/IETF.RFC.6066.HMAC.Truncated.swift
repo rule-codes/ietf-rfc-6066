@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066`.HMAC {
-    @frozen public struct Truncated: Sendable, Hashable {
+    @frozen public struct Truncated: Hashable {
         public init() {}
     }
 }

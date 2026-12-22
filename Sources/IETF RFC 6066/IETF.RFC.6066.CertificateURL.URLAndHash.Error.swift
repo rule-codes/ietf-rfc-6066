@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.CertificateURL.URLAndHash {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case emptyURL
 
         case urlTooLong(_ length: Int)
@@ -17,3 +17,5 @@ extension IETF.RFC.`6066`.CertificateURL.URLAndHash.Error: CustomStringConvertib
         }
     }
 }
+
+extension IETF.RFC.`6066`.CertificateURL.URLAndHash.Error: Swift.Hashable {}

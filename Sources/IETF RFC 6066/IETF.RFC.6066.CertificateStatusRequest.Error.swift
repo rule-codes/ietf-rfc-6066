@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.CertificateStatusRequest {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case unsupportedStatusType(_ rawValue: UInt8)
 
         case invalidRequest(_ error: IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest.Error)
@@ -27,3 +27,5 @@ extension IETF.RFC.`6066`.CertificateStatusRequest.Error: CustomStringConvertibl
         }
     }
 }
+
+extension IETF.RFC.`6066`.CertificateStatusRequest.Error: Swift.Hashable {}

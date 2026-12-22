@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case emptyResponderID
 
         case responderIDTooLong(_ length: Int)
@@ -27,3 +27,5 @@ extension IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest.Error: Cust
         }
     }
 }
+
+extension IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest.Error: Swift.Hashable {}

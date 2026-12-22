@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.SHA1Hash {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case invalidLength(_ length: Int)
     }
 }
@@ -12,3 +12,5 @@ extension IETF.RFC.`6066`.SHA1Hash.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.SHA1Hash.Error: Swift.Hashable {}

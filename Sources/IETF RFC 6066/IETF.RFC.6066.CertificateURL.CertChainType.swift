@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.CertificateURL {
-    @frozen public struct CertChainType: RawRepresentable, Sendable, Hashable, Codable {
+    @frozen public struct CertChainType: RawRepresentable, Hashable, Codable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

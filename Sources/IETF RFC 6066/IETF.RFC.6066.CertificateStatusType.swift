@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066` {
-    @frozen public struct CertificateStatusType: RawRepresentable, Sendable, Hashable, Codable {
+    @frozen public struct CertificateStatusType: RawRepresentable, Hashable, Codable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

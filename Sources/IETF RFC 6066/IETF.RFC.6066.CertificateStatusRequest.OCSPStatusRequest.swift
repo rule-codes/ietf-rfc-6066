@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6066`.CertificateStatusRequest {
-    @frozen public struct OCSPStatusRequest: Sendable, Hashable {
+    @frozen public struct OCSPStatusRequest: Hashable {
         public let responderIDList: [[Byte]]
 
         public let requestExtensions: [Byte]

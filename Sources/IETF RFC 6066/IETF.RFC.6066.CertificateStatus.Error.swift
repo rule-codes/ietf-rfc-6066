@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.CertificateStatus {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case emptyResponse
 
         case responseTooLong(_ length: Int)
@@ -32,3 +32,5 @@ extension IETF.RFC.`6066`.CertificateStatus.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.CertificateStatus.Error: Swift.Hashable {}

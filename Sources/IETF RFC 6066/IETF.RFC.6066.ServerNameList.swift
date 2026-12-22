@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066` {
-    @frozen public struct ServerNameList: Sendable, Hashable {
+    @frozen public struct ServerNameList: Hashable {
         public let serverNameList: [ServerName]
 
         init(__unchecked: Void, serverNameList: [ServerName]) {

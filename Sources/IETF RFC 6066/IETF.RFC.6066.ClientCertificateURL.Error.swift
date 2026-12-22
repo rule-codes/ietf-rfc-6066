@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.ClientCertificateURL {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case trailingData(_ remaining: Int)
     }
 }
@@ -12,3 +12,5 @@ extension IETF.RFC.`6066`.ClientCertificateURL.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.ClientCertificateURL.Error: Swift.Hashable {}

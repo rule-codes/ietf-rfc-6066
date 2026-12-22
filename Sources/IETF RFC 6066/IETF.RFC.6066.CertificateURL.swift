@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6066` {
-    @frozen public struct CertificateURL: Sendable, Hashable {
+    @frozen public struct CertificateURL: Hashable {
         public let type: CertChainType
 
         public let urlAndHashList: [URLAndHash]

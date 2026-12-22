@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`6066`.TrustedAuthority {
-    @frozen public struct DistinguishedName: Sendable, Hashable {
+    @frozen public struct DistinguishedName: Hashable {
         public let rawValue: [Byte]
 
         init(__unchecked: Void, rawValue: [Byte]) {

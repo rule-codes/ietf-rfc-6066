@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.TrustedAuthorities {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case unknownIdentifierType(_ rawValue: UInt8)
 
         case invalidDistinguishedName(_ error: IETF.RFC.`6066`.TrustedAuthority.DistinguishedName.Error)
@@ -32,3 +32,5 @@ extension IETF.RFC.`6066`.TrustedAuthorities.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.TrustedAuthorities.Error: Swift.Hashable {}

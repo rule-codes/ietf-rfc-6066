@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`6066` {
-    @frozen public struct ClientCertificateURL: Sendable, Hashable {
+    @frozen public struct ClientCertificateURL: Hashable {
         public init() {}
     }
 }

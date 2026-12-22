@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.Fragment.Length {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case unknownLength(_ rawValue: UInt8)
 
         case truncated
@@ -22,3 +22,5 @@ extension IETF.RFC.`6066`.Fragment.Length.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`6066`.Fragment.Length.Error: Swift.Hashable {}
