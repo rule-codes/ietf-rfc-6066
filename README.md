@@ -1,14 +1,74 @@
 # ietf-rfc-6066
 
-Use this package when you build or read the TLS extensions of RFC 6066, most often Server Name Indication, and need their exact bytes inside a TLS handshake. Start from `IETF.RFC.`6066`.ServerNameList` for the client's server name, or from `IETF.RFC.`6066`.MaxFragmentLength`, `IETF.RFC.`6066`.CertificateStatusRequest`, `IETF.RFC.`6066`.TrustedAuthorities` or `IETF.RFC.`6066`.CertificateURL` for the other extensions. Each one wraps into the extension envelope of ietf-rfc-8446 through its `extensionData`.
+Use this package when you build or read the TLS extensions of RFC 6066, most often Server Name Indication, and need their exact bytes inside a TLS handshake.
 
-## Laws
+Class: standard.
 
-- Decoding accepts exactly one encoded value. Missing bytes and bytes left over are both refused.
-- A host name is ASCII without a trailing dot. Encode an internationalized name to its A-label form first.
-- A name type other than host name is refused when decoding a server name list, not skipped.
-- The server's acknowledgement of a server name, `IETF.RFC.`6066`.TruncatedHMAC` and `IETF.RFC.`6066`.ClientCertificateURL` have empty bodies, and decoding refuses any byte.
-- `IETF.RFC.`6066`.MaxFragmentLength` decodes only the codes 1 to 4, for 512, 1024, 2048 and 4096 bytes.
-- `IETF.RFC.`6066`.CertificateStatusRequest` and `IETF.RFC.`6066`.CertificateStatus` support only OCSP. Any other status type is refused when decoding.
-- A trusted authorities list may be empty. An unknown identifier type in it is refused when decoding.
-- Every URL in a certificate URL message carries a SHA-1 hash of exactly 20 bytes. The padding byte before each hash must be 1.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-6066", branch: "main")`
+- `.product(name: "IETF RFC 6066", package: "ietf-rfc-6066")`
+- `.product(name: "IETF RFC 6066 Standard Library Integration", package: "ietf-rfc-6066")`
+
+## Products
+
+- `IETF RFC 6066` (library)
+- `IETF RFC 6066 Standard Library Integration` (library)
+
+## Traits
+
+- `Byte`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_6066
+
+- `IETF.RFC.6066` (enum)
+- `IETF.RFC.6066.CertificateStatus` (struct)
+- `IETF.RFC.6066.CertificateStatus.Error` (enum)
+- `IETF.RFC.6066.CertificateStatusRequest` (struct)
+- `IETF.RFC.6066.CertificateStatusRequest.Error` (enum)
+- `IETF.RFC.6066.CertificateStatusRequest.OCSPStatusRequest` (struct)
+- `IETF.RFC.6066.CertificateStatusRequest.OCSPStatusRequest.Error` (enum)
+- `IETF.RFC.6066.CertificateStatusType` (struct)
+- `IETF.RFC.6066.CertificateURL` (struct)
+- `IETF.RFC.6066.CertificateURL.CertChainType` (struct)
+- `IETF.RFC.6066.CertificateURL.Error` (enum)
+- `IETF.RFC.6066.CertificateURL.URLAndHash` (struct)
+- `IETF.RFC.6066.CertificateURL.URLAndHash.Error` (enum)
+- `IETF.RFC.6066.ClientCertificateURL` (struct)
+- `IETF.RFC.6066.ClientCertificateURL.Error` (enum)
+- `IETF.RFC.6066.Fragment` (enum)
+- `IETF.RFC.6066.Fragment.Length` (enum)
+- `IETF.RFC.6066.Fragment.Length.Error` (enum)
+- `IETF.RFC.6066.HMAC` (enum)
+- `IETF.RFC.6066.HMAC.Truncated` (struct)
+- `IETF.RFC.6066.HMAC.Truncated.Error` (enum)
+- `IETF.RFC.6066.Host` (enum)
+- `IETF.RFC.6066.Host.Name` (struct)
+- `IETF.RFC.6066.Host.Name.Error` (enum)
+- `IETF.RFC.6066.SHA1Hash` (struct)
+- `IETF.RFC.6066.SHA1Hash.Error` (enum)
+- `IETF.RFC.6066.ServerName` (struct)
+- `IETF.RFC.6066.ServerName.Error` (enum)
+- `IETF.RFC.6066.ServerName.NameType` (struct)
+- `IETF.RFC.6066.ServerNameList` (struct)
+- `IETF.RFC.6066.ServerNameList.Acknowledgement` (struct)
+- `IETF.RFC.6066.ServerNameList.Acknowledgement.Error` (enum)
+- `IETF.RFC.6066.ServerNameList.Error` (enum)
+- `IETF.RFC.6066.TrustedAuthorities` (struct)
+- `IETF.RFC.6066.TrustedAuthorities.Error` (enum)
+- `IETF.RFC.6066.TrustedAuthority` (enum)
+- `IETF.RFC.6066.TrustedAuthority.DistinguishedName` (struct)
+- `IETF.RFC.6066.TrustedAuthority.DistinguishedName.Error` (enum)
+- `IETF.RFC.6066.TrustedAuthority.IdentifierType` (struct)
