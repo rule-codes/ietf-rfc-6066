@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.ServerName {
-    @frozen public struct NameType: RawRepresentable, Hashable, Codable {
+    @frozen public struct NameType: RawRepresentable, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

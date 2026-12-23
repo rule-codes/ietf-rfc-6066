@@ -1,5 +1,5 @@
 extension IETF.RFC.`6066`.TrustedAuthority {
-    @frozen public struct IdentifierType: RawRepresentable, Hashable, Codable {
+    @frozen public struct IdentifierType: RawRepresentable, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {
