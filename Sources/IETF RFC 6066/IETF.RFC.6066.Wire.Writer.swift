@@ -14,7 +14,7 @@ extension IETF.RFC.`6066`.Wire {
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        IETF.RFC.`8446`.Wire.appendUInt24(bytes.count, into: &buffer)
+        IETF.RFC.`8446`.Wire.appendUInt24(UInt32(bytes.count), into: &buffer)
         buffer.append(contentsOf: bytes)
     }
 }
