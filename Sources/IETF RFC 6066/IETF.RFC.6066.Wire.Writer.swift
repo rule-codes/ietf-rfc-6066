@@ -1,15 +1,7 @@
 internal import Binary
+internal import IETF_RFC_8446
 
 extension IETF.RFC.`6066`.Wire {
-    static func appendUInt24<Buffer: RangeReplaceableCollection>(
-        _ value: Int,
-        into buffer: inout Buffer
-    ) where Buffer.Element == Byte {
-        buffer.append(Byte(UInt8((value >> 16) & 0xFF)))
-        buffer.append(Byte(UInt8((value >> 8) & 0xFF)))
-        buffer.append(Byte(UInt8(value & 0xFF)))
-    }
-
     static func appendVector16<Buffer: RangeReplaceableCollection>(
         _ bytes: [Byte],
         into buffer: inout Buffer
@@ -22,7 +14,7 @@ extension IETF.RFC.`6066`.Wire {
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        appendUInt24(bytes.count, into: &buffer)
+        IETF.RFC.`8446`.Wire.appendUInt24(bytes.count, into: &buffer)
         buffer.append(contentsOf: bytes)
     }
 }
