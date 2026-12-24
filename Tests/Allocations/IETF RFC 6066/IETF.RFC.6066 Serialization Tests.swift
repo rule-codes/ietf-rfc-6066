@@ -40,5 +40,13 @@
                 do { Benchmark.consume(try IETF.RFC.`6066`.Fragment.Length.bytes512.extensionData) } catch {}
             }
         }
+
+        @Test
+        func `IETF.RFC.6066.Host.Name.init(_:) keeps its bytes in one array`() {
+            let name = "example.com"
+            Self.record("IETF.RFC.`6066`.Host.Name.init(_:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`6066`.Host.Name(name)) } catch {}
+            }
+        }
     }
 #endif
