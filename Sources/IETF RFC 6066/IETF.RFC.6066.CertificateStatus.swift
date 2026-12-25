@@ -38,6 +38,7 @@ extension IETF.RFC.`6066`.CertificateStatus: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
+        if buffer.isEmpty { buffer.reserveCapacity(4 + value.response.count) }
         buffer.append(value.statusType.byte)
         IETF.RFC.`6066`.Wire.appendVector24(value.response, into: &buffer)
     }

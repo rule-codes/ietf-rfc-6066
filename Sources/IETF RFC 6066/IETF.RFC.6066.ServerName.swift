@@ -19,6 +19,7 @@ extension IETF.RFC.`6066`.ServerName: Binary.Serializable {
         _ serverName: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
+        if buffer.isEmpty { buffer.reserveCapacity(1 + serverName.hostName.encodedLength) }
         buffer.append(serverName.nameType.byte)
         IETF.RFC.`6066`.Host.Name.serialize(serverName.hostName, into: &buffer)
     }

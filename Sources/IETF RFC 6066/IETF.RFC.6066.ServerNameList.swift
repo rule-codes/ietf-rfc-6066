@@ -27,17 +27,13 @@ extension IETF.RFC.`6066`.ServerNameList {
 
 extension IETF.RFC.`6066`.ServerNameList {
     public init(serverNameList: [IETF.RFC.`6066`.ServerName]) throws(Error) {
-        guard !serverNameList.isEmpty else {
+        guard let first = serverNameList.first else {
             throw Error.empty
         }
-        var seen: Set<IETF.RFC.`6066`.ServerName.NameType> = []
-        var length = 0
-        for serverName in serverNameList {
-            guard seen.insert(serverName.nameType).inserted else {
-                throw Error.duplicateNameType(serverName.nameType)
-            }
-            length += 1 + serverName.hostName.encodedLength
+        guard serverNameList.count == 1 else {
+            throw Error.duplicateNameType(serverNameList[1].nameType)
         }
+        let length = 1 + first.hostName.encodedLength
         guard length <= 65535 else {
             throw Error.listTooLong(length)
         }
@@ -58,11 +54,12 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+        let length = value.serverNameList.reduce(0) { $0 + 1 + $1.hostName.encodedLength }
+        if buffer.isEmpty { buffer.reserveCapacity(2 + length) }
+        UInt16(length).bytes(into: &buffer, endianness: .big)
         for serverName in value.serverNameList {
-            IETF.RFC.`6066`.ServerName.serialize(serverName, into: &block)
+            IETF.RFC.`6066`.ServerName.serialize(serverName, into: &buffer)
         }
-        IETF.RFC.`6066`.Wire.appendVector16(block, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
