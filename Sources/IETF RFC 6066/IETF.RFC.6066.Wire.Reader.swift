@@ -1,5 +1,5 @@
 internal import Binary
-internal import IETF_RFC_8446
+internal import IETF_RFC_9846
 
 extension IETF.RFC.`6066`.Wire {
     struct Reader {
@@ -32,7 +32,7 @@ extension IETF.RFC.`6066`.Wire.Reader {
     }
 
     mutating func uint24() throws(IETF.RFC.`6066`.Wire.Error) -> Int {
-        var reader = IETF.RFC.`8446`.Wire.Reader(try take(3))
+        var reader = IETF.RFC.`9846`.Wire.Reader(try take(3))
         do {
             return Int(try reader.uint24())
         } catch {

@@ -1,4 +1,4 @@
-public import IETF_RFC_8446
+public import IETF_RFC_9846
 
 extension IETF.RFC.`6066` {
 
@@ -6,5 +6,5 @@ extension IETF.RFC.`6066` {
 }
 
 extension IETF.RFC.`6066`.Alert {
-    public static let badCertificateHashValue = IETF.RFC.`8446`.Alert.Description(rawValue: 114)
+    public static let badCertificateHashValue = IETF.RFC.`9846`.Alert.Description(rawValue: 114)
 }

@@ -1,5 +1,5 @@
 public import Binary
-public import IETF_RFC_8446
+public import IETF_RFC_9846
 
 extension IETF.RFC.`6066`.Fragment {
     @frozen public enum Length: UInt8, Hashable, CaseIterable {
@@ -23,11 +23,11 @@ extension IETF.RFC.`6066`.Fragment.Length {
         }
     }
 
-    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .maxFragmentLength
+    public static let extensionType: IETF.RFC.`9846`.ExtensionType = IETF.RFC.`6066`.ExtensionType.maxFragmentLength
 
-    public var extensionData: IETF.RFC.`8446`.Extension.Data {
-        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: self.bytes)
+    public var extensionData: IETF.RFC.`9846`.Extension.Data {
+        get throws(IETF.RFC.`9846`.Extension.Data.Error) {
+            try IETF.RFC.`9846`.Extension.Data(type: Self.extensionType, data: self.bytes)
         }
     }
 }

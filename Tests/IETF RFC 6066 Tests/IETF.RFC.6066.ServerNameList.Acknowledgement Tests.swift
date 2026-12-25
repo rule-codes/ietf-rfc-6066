@@ -14,7 +14,7 @@ extension `IETF.RFC.6066.ServerNameList.Acknowledgement Tests` {
         }
 
         @Test
-        func `Wraps into an empty RFC 8446 extension envelope`() throws {
+        func `Wraps into an empty RFC 9846 extension envelope`() throws {
             let ext = try IETF.RFC.`6066`.ServerNameList.Acknowledgement().extensionData
             #expect(ext.type == .serverName)
             #expect(ext.data.isEmpty)

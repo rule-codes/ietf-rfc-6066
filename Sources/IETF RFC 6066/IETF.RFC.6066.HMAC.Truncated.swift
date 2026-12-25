@@ -1,5 +1,5 @@
 public import Binary
-public import IETF_RFC_8446
+public import IETF_RFC_9846
 
 extension IETF.RFC.`6066`.HMAC {
     @frozen public struct Truncated: Hashable {
@@ -8,11 +8,11 @@ extension IETF.RFC.`6066`.HMAC {
 }
 
 extension IETF.RFC.`6066`.HMAC.Truncated {
-    public static let extensionType: IETF.RFC.`8446`.ExtensionType = IETF.RFC.`6066`.ExtensionType.truncatedHMAC
+    public static let extensionType: IETF.RFC.`9846`.ExtensionType = IETF.RFC.`6066`.ExtensionType.truncatedHMAC
 
-    public var extensionData: IETF.RFC.`8446`.Extension.Data {
-        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: [])
+    public var extensionData: IETF.RFC.`9846`.Extension.Data {
+        get throws(IETF.RFC.`9846`.Extension.Data.Error) {
+            try IETF.RFC.`9846`.Extension.Data(type: Self.extensionType, data: [])
         }
     }
 }

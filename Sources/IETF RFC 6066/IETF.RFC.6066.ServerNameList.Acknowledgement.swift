@@ -1,5 +1,5 @@
 public import Binary
-public import IETF_RFC_8446
+public import IETF_RFC_9846
 
 extension IETF.RFC.`6066`.ServerNameList {
     @frozen public struct Acknowledgement: Hashable {
@@ -8,11 +8,11 @@ extension IETF.RFC.`6066`.ServerNameList {
 }
 
 extension IETF.RFC.`6066`.ServerNameList.Acknowledgement {
-    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .serverName
+    public static let extensionType: IETF.RFC.`9846`.ExtensionType = .serverName
 
-    public var extensionData: IETF.RFC.`8446`.Extension.Data {
-        get throws(IETF.RFC.`8446`.Extension.Data.Error) {
-            try IETF.RFC.`8446`.Extension.Data(type: Self.extensionType, data: [])
+    public var extensionData: IETF.RFC.`9846`.Extension.Data {
+        get throws(IETF.RFC.`9846`.Extension.Data.Error) {
+            try IETF.RFC.`9846`.Extension.Data(type: Self.extensionType, data: [])
         }
     }
 }

@@ -22,7 +22,7 @@ extension `IETF.RFC.6066.ServerNameList Tests` {
         }
 
         @Test
-        func `Wraps into an RFC 8446 extension envelope`() throws {
+        func `Wraps into an RFC 9846 extension envelope`() throws {
             let list = try IETF.RFC.`6066`.ServerNameList(hostName: IETF.RFC.`6066`.Host.Name("example.com"))
             let ext = try list.extensionData
 

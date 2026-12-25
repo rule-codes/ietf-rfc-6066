@@ -1,5 +1,5 @@
 import Binary
-import IETF_RFC_8446
+import IETF_RFC_9846
 import Testing
 
 @testable import IETF_RFC_6066
@@ -30,7 +30,7 @@ extension `IETF.RFC.6066.Fragment.Length Tests` {
         @Test(arguments: IETF.RFC.`6066`.Fragment.Length.allCases)
         func `Round-trips`(value: IETF.RFC.`6066`.Fragment.Length) throws {
             #expect(try IETF.RFC.`6066`.Fragment.Length(binary: value.bytes) == value)
-            #expect(try value.extensionData.type == .maxFragmentLength)
+            #expect(try value.extensionData.type == IETF.RFC.`6066`.ExtensionType.maxFragmentLength)
         }
     }
 
