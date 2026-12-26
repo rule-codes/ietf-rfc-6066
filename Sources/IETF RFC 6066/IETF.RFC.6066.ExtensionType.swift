@@ -2,7 +2,7 @@ public import IETF_RFC_9846
 
 extension IETF.RFC.`6066` {
 
-    @frozen public enum ExtensionType {}
+    public enum ExtensionType {}
 }
 
 extension IETF.RFC.`6066`.ExtensionType {

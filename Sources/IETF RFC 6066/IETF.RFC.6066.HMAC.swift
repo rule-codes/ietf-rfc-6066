@@ -1,3 +1,3 @@
 extension IETF.RFC.`6066` {
-    @frozen public enum HMAC {}
+    public enum HMAC {}
 }
