@@ -90,6 +90,23 @@ extension `IETF.RFC.6066.ServerNameList Tests` {
         }
 
         @Test
+        func `Skips an unknown name_type when asked, and keeps the host name after it`() throws {
+            let unknown: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x01), Byte(0x61)]
+            let hostName = Array(`IETF.RFC.6066.ServerNameList Tests`.body.dropFirst(2))
+            let bytes: [Byte] = [Byte(0x00), Byte(0x12)] + unknown + hostName
+            let list = try IETF.RFC.`6066`.ServerNameList(binary: bytes, unknownNameTypes: .skipped)
+            #expect(list.hostName?.rawValue == `IETF.RFC.6066.ServerNameList Tests`.exampleCom)
+        }
+
+        @Test
+        func `Refuses a list of unknown name types alone as empty`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x04), Byte(0x01), Byte(0x00), Byte(0x01), Byte(0x61)]
+            #expect(throws: IETF.RFC.`6066`.ServerNameList.Error.empty) {
+                try IETF.RFC.`6066`.ServerNameList(binary: bytes, unknownNameTypes: .skipped)
+            }
+        }
+
+        @Test
         func `Rejects a truncated body`() {
             let bytes: [Byte] = [Byte(0x00), Byte(0x0E), Byte(0x00)]
             #expect(throws: IETF.RFC.`6066`.ServerNameList.Error.truncated) {

@@ -64,6 +64,11 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
+        try self.init(binary: bytes, unknownNameTypes: .refused)
+    }
+
+    public init<Bytes: Swift::Collection>(binary bytes: Bytes, unknownNameTypes: UnknownNameTypes) throws(Error)
+    where Bytes.Element == Byte {
         var reader = IETF.RFC.`6066`.Wire.Reader(Array(bytes))
         let block: [Byte]
         do throws(IETF.RFC.`6066`.Wire.Error) {
@@ -87,6 +92,9 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
                 case .trailingData(let remaining): throw .trailingData(remaining)
                 case .truncated, .lengthOverflow: throw .truncated
                 }
+            }
+            if unknownNameTypes == .skipped, fields.nameType != IETF.RFC.`6066`.ServerName.NameType.hostName.rawValue {
+                continue
             }
             do throws(IETF.RFC.`6066`.ServerName.Error) {
                 serverNames.append(try IETF.RFC.`6066`.ServerName(nameType: fields.nameType, name: fields.name))
