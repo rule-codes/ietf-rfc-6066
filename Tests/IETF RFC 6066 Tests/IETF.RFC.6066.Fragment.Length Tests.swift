@@ -50,5 +50,13 @@ extension `IETF.RFC.6066.Fragment.Length Tests` {
                 try IETF.RFC.`6066`.Fragment.Length(binary: bytes)
             }
         }
+
+        @Test
+        func `Rejects an empty body`() {
+            let empty: [Byte] = []
+            #expect(throws: IETF.RFC.`6066`.Fragment.Length.Error.truncated) {
+                try IETF.RFC.`6066`.Fragment.Length(binary: empty)
+            }
+        }
     }
 }

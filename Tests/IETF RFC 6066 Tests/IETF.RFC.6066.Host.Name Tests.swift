@@ -54,5 +54,32 @@ extension `IETF.RFC.6066.Host.Name Tests` {
                 try IETF.RFC.`6066`.Host.Name("exämple.com")
             }
         }
+
+        @Test
+        func `Host name is bounded at 65535 bytes`() throws {
+            let largest = try IETF.RFC.`6066`.Host.Name(rawValue: Array(repeating: Byte(0x61), count: 65535))
+            #expect(largest.bytes.prefix(2) == [Byte(0xFF), Byte(0xFF)])
+            #expect(try IETF.RFC.`6066`.Host.Name(binary: largest.bytes) == largest)
+
+            #expect(throws: IETF.RFC.`6066`.Host.Name.Error.tooLong(65536)) {
+                try IETF.RFC.`6066`.Host.Name(rawValue: Array(repeating: Byte(0x61), count: 65536))
+            }
+        }
+
+        @Test
+        func `Rejects a truncated host name`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x02), Byte(0x61)]
+            #expect(throws: IETF.RFC.`6066`.Host.Name.Error.truncated) {
+                try IETF.RFC.`6066`.Host.Name(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects trailing bytes`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x01), Byte(0x61), Byte(0x62)]
+            #expect(throws: IETF.RFC.`6066`.Host.Name.Error.trailingData(1)) {
+                try IETF.RFC.`6066`.Host.Name(binary: bytes)
+            }
+        }
     }
 }

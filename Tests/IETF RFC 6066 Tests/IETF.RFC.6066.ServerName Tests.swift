@@ -40,5 +40,29 @@ extension `IETF.RFC.6066.ServerName Tests` {
                 try IETF.RFC.`6066`.ServerName(binary: bytes)
             }
         }
+
+        @Test
+        func `Rejects an invalid host name`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.ServerName.Error.invalidHostName(.empty)) {
+                try IETF.RFC.`6066`.ServerName(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects a truncated entry`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x02), Byte(0x61)]
+            #expect(throws: IETF.RFC.`6066`.ServerName.Error.truncated) {
+                try IETF.RFC.`6066`.ServerName(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects trailing bytes`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x01), Byte(0x61), Byte(0x62)]
+            #expect(throws: IETF.RFC.`6066`.ServerName.Error.trailingData(1)) {
+                try IETF.RFC.`6066`.ServerName(binary: bytes)
+            }
+        }
     }
 }

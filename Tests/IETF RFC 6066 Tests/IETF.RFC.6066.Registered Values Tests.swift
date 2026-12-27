@@ -21,8 +21,9 @@ extension `IETF.RFC.6066 Registered Values Tests` {
         }
 
         @Test
-        func `a name type made from its number is the registered one`() {
+        func `a name type made from its number is the registered one, and others print their number`() {
             #expect(IETF.RFC.`6066`.ServerName.NameType(rawValue: 0) == .hostName)
+            #expect(IETF.RFC.`6066`.ServerName.NameType(rawValue: 9).description == "name_type(9)")
         }
 
         @Test

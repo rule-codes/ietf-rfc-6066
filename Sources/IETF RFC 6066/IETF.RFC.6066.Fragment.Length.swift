@@ -50,7 +50,7 @@ extension IETF.RFC.`6066`.Fragment.Length: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let remaining): throw .trailingData(remaining)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
         guard let value = Self(rawValue: rawValue) else {

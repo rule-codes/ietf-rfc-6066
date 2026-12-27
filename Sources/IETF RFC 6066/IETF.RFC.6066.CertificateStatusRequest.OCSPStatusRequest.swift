@@ -24,7 +24,7 @@ extension IETF.RFC.`6066`.CertificateStatusRequest {
                 guard responderID.count <= 65535 else {
                     throw Error.responderIDTooLong(responderID.count)
                 }
-                listLength += 2 + responderID.count
+                listLength = IETF.RFC.`6066`.Wire.sum(listLength, 2 + responderID.count)
             }
             guard listLength <= 65535 else {
                 throw Error.responderIDListTooLong(listLength)
@@ -46,8 +46,8 @@ extension IETF.RFC.`6066`.CertificateStatusRequest.OCSPStatusRequest: Binary.Ser
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        let listLength = value.responderIDList.reduce(0) { $0 + 2 + $1.count }
-        UInt16(listLength).bytes(into: &buffer, endianness: .big)
+        let listLength = IETF.RFC.`6066`.Wire.length(of: value.responderIDList) { 2 + $0.count }
+        IETF.RFC.`6066`.Wire.appendLength16(listLength, into: &buffer)
         for responderID in value.responderIDList {
             IETF.RFC.`6066`.Wire.appendVector16(responderID, into: &buffer)
         }
@@ -59,11 +59,13 @@ extension IETF.RFC.`6066`.Wire.Reader {
     mutating func ocspStatusRequestFields() throws(IETF.RFC.`6066`.Wire.Error)
         -> (responderIDList: [[Byte]], requestExtensions: [Byte])
     {
-        let block = try vector16()
-        var sub = IETF.RFC.`6066`.Wire.Reader(block)
+        let length = Int(try uint16())
+        let end = remaining &- length
         var responderIDList: [[Byte]] = []
-        while !sub.isAtEnd {
-            responderIDList.append(try sub.vector16())
+        while remaining > end {
+            let responderID = try vector16()
+            guard remaining >= end else { throw .truncated }
+            responderIDList.append(responderID)
         }
         let requestExtensions = try vector16()
         return (responderIDList, requestExtensions)

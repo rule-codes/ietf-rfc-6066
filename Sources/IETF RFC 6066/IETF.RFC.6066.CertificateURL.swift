@@ -18,7 +18,7 @@ extension IETF.RFC.`6066`.CertificateURL {
         guard !urlAndHashList.isEmpty else {
             throw Error.emptyList
         }
-        let length = urlAndHashList.reduce(0) { $0 + 2 + $1.url.count + 1 + 20 }
+        let length = IETF.RFC.`6066`.Wire.length(of: urlAndHashList) { 2 + $0.url.count + 1 + 20 }
         guard length <= 65535 else {
             throw Error.listTooLong(length)
         }
@@ -52,7 +52,7 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let remaining): throw .trailingData(remaining)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
 
@@ -63,10 +63,7 @@ extension IETF.RFC.`6066`.CertificateURL: Binary.Serializable {
             do throws(IETF.RFC.`6066`.Wire.Error) {
                 fields = try sub.urlAndHashFields()
             } catch {
-                switch error {
-                case .trailingData(let remaining): throw .trailingData(remaining)
-                case .truncated, .lengthOverflow: throw .truncated
-                }
+                throw .truncated
             }
             guard fields.padding == URLAndHash.padding.bitPattern else {
                 throw .invalidPadding(fields.padding)

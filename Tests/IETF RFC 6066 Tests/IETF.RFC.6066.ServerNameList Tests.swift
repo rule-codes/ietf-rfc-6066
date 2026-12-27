@@ -121,5 +121,29 @@ extension `IETF.RFC.6066.ServerNameList Tests` {
                 try IETF.RFC.`6066`.ServerNameList(binary: bytes)
             }
         }
+
+        @Test
+        func `A list of one name is bounded at 65535 bytes`() throws {
+            let tooLarge = IETF.RFC.`6066`.ServerName(hostName: try IETF.RFC.`6066`.Host.Name(rawValue: Array(repeating: Byte(0x61), count: 65533)))
+            #expect(throws: IETF.RFC.`6066`.ServerNameList.Error.listTooLong(65536)) {
+                try IETF.RFC.`6066`.ServerNameList(serverNameList: [tooLarge])
+            }
+        }
+
+        @Test
+        func `Rejects an entry cut off by the end of the list`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x04), Byte(0x00), Byte(0x00), Byte(0x02), Byte(0x61)]
+            #expect(throws: IETF.RFC.`6066`.ServerNameList.Error.truncated) {
+                try IETF.RFC.`6066`.ServerNameList(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects an invalid host name on the wire`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x04), Byte(0x00), Byte(0x00), Byte(0x01), Byte(0x2E)]
+            #expect(throws: IETF.RFC.`6066`.ServerNameList.Error.invalidHostName(.trailingDot)) {
+                try IETF.RFC.`6066`.ServerNameList(binary: bytes)
+            }
+        }
     }
 }

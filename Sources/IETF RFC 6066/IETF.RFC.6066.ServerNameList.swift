@@ -54,9 +54,9 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        let length = value.serverNameList.reduce(0) { $0 + 1 + $1.hostName.encodedLength }
-        if buffer.isEmpty { buffer.reserveCapacity(2 + length) }
-        UInt16(length).bytes(into: &buffer, endianness: .big)
+        let length = IETF.RFC.`6066`.Wire.length(of: value.serverNameList) { 1 + $0.hostName.encodedLength }
+        if buffer.isEmpty { buffer.reserveCapacity(IETF.RFC.`6066`.Wire.sum(2, length)) }
+        IETF.RFC.`6066`.Wire.appendLength16(length, into: &buffer)
         for serverName in value.serverNameList {
             IETF.RFC.`6066`.ServerName.serialize(serverName, into: &buffer)
         }
@@ -77,7 +77,7 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let remaining): throw .trailingData(remaining)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
 
@@ -88,23 +88,18 @@ extension IETF.RFC.`6066`.ServerNameList: Binary.Serializable {
             do throws(IETF.RFC.`6066`.Wire.Error) {
                 fields = try sub.serverNameFields()
             } catch {
-                switch error {
-                case .trailingData(let remaining): throw .trailingData(remaining)
-                case .truncated, .lengthOverflow: throw .truncated
+                throw .truncated
+            }
+            guard fields.nameType == IETF.RFC.`6066`.ServerName.NameType.hostName.rawValue else {
+                switch unknownNameTypes {
+                case .skipped: continue
+                case .refused: throw .unknownNameType(fields.nameType)
                 }
             }
-            if unknownNameTypes == .skipped, fields.nameType != IETF.RFC.`6066`.ServerName.NameType.hostName.rawValue {
-                continue
-            }
-            do throws(IETF.RFC.`6066`.ServerName.Error) {
-                serverNames.append(try IETF.RFC.`6066`.ServerName(nameType: fields.nameType, name: fields.name))
+            do throws(IETF.RFC.`6066`.Host.Name.Error) {
+                serverNames.append(IETF.RFC.`6066`.ServerName(hostName: try IETF.RFC.`6066`.Host.Name(rawValue: fields.name)))
             } catch {
-                switch error {
-                case .unknownNameType(let rawValue): throw .unknownNameType(rawValue)
-                case .invalidHostName(let hostNameError): throw .invalidHostName(hostNameError)
-                case .truncated: throw .truncated
-                case .trailingData(let remaining): throw .trailingData(remaining)
-                }
+                throw .invalidHostName(error)
             }
         }
         try self.init(serverNameList: serverNames)

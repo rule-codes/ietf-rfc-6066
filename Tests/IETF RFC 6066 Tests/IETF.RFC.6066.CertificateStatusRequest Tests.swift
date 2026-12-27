@@ -113,5 +113,39 @@ extension `IETF.RFC.6066.CertificateStatusRequest Tests` {
             let request = IETF.RFC.`6066`.CertificateStatusRequest(request: largest)
             #expect(try IETF.RFC.`6066`.CertificateStatusRequest(binary: request.bytes) == request)
         }
+
+        @Test
+        func `Rejects every truncation of a request`() {
+            let bytes = IETF.RFC.`6066`.CertificateStatusRequest().bytes
+            for count in bytes.indices {
+                #expect(throws: IETF.RFC.`6066`.CertificateStatusRequest.Error.truncated) {
+                    try IETF.RFC.`6066`.CertificateStatusRequest(binary: bytes.prefix(count))
+                }
+            }
+        }
+
+        @Test
+        func `Rejects a ResponderID that runs past the end of its list`() {
+            let bytes: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x03), Byte(0x00), Byte(0x02), Byte(0xAA), Byte(0xBB), Byte(0x00), Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.CertificateStatusRequest.Error.truncated) {
+                try IETF.RFC.`6066`.CertificateStatusRequest(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects a responder_id_list longer than the message`() {
+            let bytes: [Byte] = [Byte(0x01), Byte(0x00), Byte(0x04), Byte(0x00), Byte(0x01), Byte(0xAA)]
+            #expect(throws: IETF.RFC.`6066`.CertificateStatusRequest.Error.truncated) {
+                try IETF.RFC.`6066`.CertificateStatusRequest(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects trailing bytes`() {
+            let bytes = IETF.RFC.`6066`.CertificateStatusRequest().bytes + [Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.CertificateStatusRequest.Error.trailingData(1)) {
+                try IETF.RFC.`6066`.CertificateStatusRequest(binary: bytes)
+            }
+        }
     }
 }

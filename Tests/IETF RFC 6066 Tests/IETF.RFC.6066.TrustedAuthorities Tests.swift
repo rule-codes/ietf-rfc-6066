@@ -110,5 +110,33 @@ extension `IETF.RFC.6066.TrustedAuthorities Tests` {
                 try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)
             }
         }
+
+        @Test
+        func `Rejects a truncated list`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x02), Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.TrustedAuthorities.Error.truncated) {
+                try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)
+            }
+        }
+
+        @Test(arguments: [
+            IETF.RFC.`6066`.TrustedAuthority.IdentifierType.keySHA1Hash,
+            IETF.RFC.`6066`.TrustedAuthority.IdentifierType.x509Name,
+            IETF.RFC.`6066`.TrustedAuthority.IdentifierType.certSHA1Hash,
+        ])
+        func `Rejects an identifier cut off by the end of the list`(type: IETF.RFC.`6066`.TrustedAuthority.IdentifierType) {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x02), Byte(type.rawValue), Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.TrustedAuthorities.Error.truncated) {
+                try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects trailing bytes`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.TrustedAuthorities.Error.trailingData(1)) {
+                try IETF.RFC.`6066`.TrustedAuthorities(binary: bytes)
+            }
+        }
     }
 }

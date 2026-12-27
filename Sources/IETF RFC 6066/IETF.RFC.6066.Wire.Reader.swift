@@ -1,5 +1,5 @@
 internal import Binary
-internal import IETF_RFC_9846
+internal import IETF_RFC
 
 extension IETF.RFC.`6066`.Wire {
     struct Reader {
@@ -15,14 +15,20 @@ extension IETF.RFC.`6066`.Wire {
 }
 
 extension IETF.RFC.`6066`.Wire.Reader {
-    var remaining: Int { bytes.count - index }
+    var remaining: Int { bytes.count &- index }
 
     var isAtEnd: Bool { index >= bytes.count }
 
+    @inline(__always) mutating func next() -> UInt8? {
+        guard index >= 0, index < bytes.count else { return nil }
+        let byte = bytes[index].bitPattern
+        index &+= 1
+        return byte
+    }
+
     mutating func byte() throws(IETF.RFC.`6066`.Wire.Error) -> UInt8 {
-        guard index < bytes.count else { throw .truncated }
-        defer { index += 1 }
-        return bytes[index].bitPattern
+        guard let byte = next() else { throw .truncated }
+        return byte
     }
 
     mutating func uint16() throws(IETF.RFC.`6066`.Wire.Error) -> UInt16 {
@@ -32,20 +38,17 @@ extension IETF.RFC.`6066`.Wire.Reader {
     }
 
     mutating func uint24() throws(IETF.RFC.`6066`.Wire.Error) -> Int {
-        var reader = IETF.RFC.`9846`.Wire.Reader(try take(3))
-        do {
-            return Int(try reader.uint24())
-        } catch {
-            throw .truncated
-        }
+        let hi = try byte()
+        let lo = try uint16()
+        return (Int(hi) << 16) | Int(lo)
     }
 
     mutating func take(_ count: Int) throws(IETF.RFC.`6066`.Wire.Error) -> [Byte] {
-        guard count >= 0 else { throw .lengthOverflow }
-        guard remaining >= count else { throw .truncated }
-        let slice = bytes[index..<index + count]
-        index += count
-        return Array(slice)
+        let end = index &+ count
+        guard index >= 0, index <= end, end <= bytes.count else { throw .truncated }
+        let taken = Array(bytes[index..<end])
+        index = end
+        return taken
     }
 
     mutating func vector16() throws(IETF.RFC.`6066`.Wire.Error) -> [Byte] {

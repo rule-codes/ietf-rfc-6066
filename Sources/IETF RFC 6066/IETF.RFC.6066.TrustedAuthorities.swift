@@ -17,7 +17,7 @@ extension IETF.RFC.`6066`.TrustedAuthorities {
     }
 
     public init(trustedAuthoritiesList: [IETF.RFC.`6066`.TrustedAuthority]) throws(Error) {
-        let length = trustedAuthoritiesList.reduce(0) { $0 + $1.encodedLength }
+        let length = IETF.RFC.`6066`.Wire.length(of: trustedAuthoritiesList) { $0.encodedLength }
         guard length <= 65535 else {
             throw Error.listTooLong(length)
         }
@@ -40,8 +40,8 @@ extension IETF.RFC.`6066`.TrustedAuthorities: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        let length = value.trustedAuthoritiesList.reduce(0) { $0 + $1.encodedLength }
-        UInt16(length).bytes(into: &buffer, endianness: .big)
+        let length = IETF.RFC.`6066`.Wire.length(of: value.trustedAuthoritiesList) { $0.encodedLength }
+        IETF.RFC.`6066`.Wire.appendLength16(length, into: &buffer)
         for authority in value.trustedAuthoritiesList {
             IETF.RFC.`6066`.TrustedAuthority.serialize(authority, into: &buffer)
         }
@@ -57,19 +57,13 @@ extension IETF.RFC.`6066`.TrustedAuthorities: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let remaining): throw .trailingData(remaining)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
 
         var sub = IETF.RFC.`6066`.Wire.Reader(block)
         var authorities: [IETF.RFC.`6066`.TrustedAuthority] = []
-        while !sub.isAtEnd {
-            let rawType: UInt8
-            do throws(IETF.RFC.`6066`.Wire.Error) {
-                rawType = try sub.byte()
-            } catch {
-                throw .truncated
-            }
+        while let rawType = sub.next() {
 
             switch rawType {
             case IETF.RFC.`6066`.TrustedAuthority.IdentifierType.preAgreed.rawValue:

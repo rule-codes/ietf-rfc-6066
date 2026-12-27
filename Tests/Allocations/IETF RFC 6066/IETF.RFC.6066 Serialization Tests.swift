@@ -96,5 +96,41 @@
                 Issue.record(error)
             }
         }
+
+        @Test
+        func `A certificate URL message is counted from its hash up`() {
+            do throws(any Swift.Error) {
+                let hash = try IETF.RFC.`6066`.SHA1Hash(rawValue: Array(repeating: Byte(0xCD), count: 20))
+                let url = "http://x".utf8.map(Byte.init(bitPattern:))
+                let entry = try IETF.RFC.`6066`.CertificateURL.URLAndHash(url: url, sha1Hash: hash)
+                let entries = [entry]
+                let message = try IETF.RFC.`6066`.CertificateURL(type: .pkipath, urlAndHashList: entries)
+                Self.record("IETF.RFC.`6066`.SHA1Hash.serialize(_:into:)", expected: 1) {
+                    var buffer: [Byte] = []
+                    IETF.RFC.`6066`.SHA1Hash.serialize(hash, into: &buffer)
+                    Benchmark.consume(buffer)
+                }
+                Self.record("IETF.RFC.`6066`.CertificateURL.URLAndHash.init(url:sha1Hash:)", expected: 0) {
+                    do { Benchmark.consume(try IETF.RFC.`6066`.CertificateURL.URLAndHash(url: url, sha1Hash: hash)) } catch {}
+                }
+                Self.record("IETF.RFC.`6066`.CertificateURL.URLAndHash.serialize(_:into:)", expected: 1) {
+                    var buffer: [Byte] = []
+                    buffer.reserveCapacity(64)
+                    IETF.RFC.`6066`.CertificateURL.URLAndHash.serialize(entry, into: &buffer)
+                    Benchmark.consume(buffer)
+                }
+                Self.record("IETF.RFC.`6066`.CertificateURL.init(type:urlAndHashList:)", expected: 0) {
+                    do { Benchmark.consume(try IETF.RFC.`6066`.CertificateURL(type: .pkipath, urlAndHashList: entries)) } catch {}
+                }
+                Self.record("IETF.RFC.`6066`.CertificateURL.serialize(_:into:)", expected: 4) {
+                    var buffer: [Byte] = []
+                    buffer.reserveCapacity(64)
+                    IETF.RFC.`6066`.CertificateURL.serialize(message, into: &buffer)
+                    Benchmark.consume(buffer)
+                }
+            } catch {
+                Issue.record(error)
+            }
+        }
     }
 #endif

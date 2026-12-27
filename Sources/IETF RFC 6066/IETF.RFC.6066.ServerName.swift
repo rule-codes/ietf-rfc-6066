@@ -34,19 +34,15 @@ extension IETF.RFC.`6066`.ServerName: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let remaining): throw .trailingData(remaining)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
-        try self.init(nameType: fields.nameType, name: fields.name)
-    }
-
-    init(nameType: UInt8, name: [Byte]) throws(Error) {
-        guard nameType == IETF.RFC.`6066`.ServerName.NameType.hostName.rawValue else {
-            throw .unknownNameType(nameType)
+        guard fields.nameType == IETF.RFC.`6066`.ServerName.NameType.hostName.rawValue else {
+            throw .unknownNameType(fields.nameType)
         }
         let hostName: IETF.RFC.`6066`.Host.Name
         do throws(IETF.RFC.`6066`.Host.Name.Error) {
-            hostName = try IETF.RFC.`6066`.Host.Name(rawValue: name)
+            hostName = try IETF.RFC.`6066`.Host.Name(rawValue: fields.name)
         } catch {
             throw .invalidHostName(error)
         }

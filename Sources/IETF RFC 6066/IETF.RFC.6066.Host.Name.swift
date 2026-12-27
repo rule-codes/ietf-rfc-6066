@@ -54,7 +54,7 @@ extension IETF.RFC.`6066`.Host.Name: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let remaining): throw .trailingData(remaining)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
         try self.init(rawValue: raw)

@@ -51,5 +51,34 @@ extension `IETF.RFC.6066.CertificateStatus Tests` {
                 try IETF.RFC.`6066`.CertificateStatus(binary: bytes)
             }
         }
+
+        @Test
+        func `OCSP response is bounded at 16777215 bytes`() throws {
+            let largest = try IETF.RFC.`6066`.CertificateStatus(response: Array(repeating: Byte(0xDE), count: 0xFF_FFFF))
+            #expect(largest.bytes.prefix(4) == [Byte(0x01), Byte(0xFF), Byte(0xFF), Byte(0xFF)])
+            #expect(try IETF.RFC.`6066`.CertificateStatus(binary: largest.bytes) == largest)
+
+            #expect(throws: IETF.RFC.`6066`.CertificateStatus.Error.responseTooLong(0x100_0000)) {
+                try IETF.RFC.`6066`.CertificateStatus(response: Array(repeating: Byte(0xDE), count: 0x100_0000))
+            }
+        }
+
+        @Test
+        func `Rejects every truncation of a status`() throws {
+            let bytes = try IETF.RFC.`6066`.CertificateStatus(response: [Byte(0xDE), Byte(0xAD)]).bytes
+            for count in bytes.indices {
+                #expect(throws: IETF.RFC.`6066`.CertificateStatus.Error.truncated) {
+                    try IETF.RFC.`6066`.CertificateStatus(binary: bytes.prefix(count))
+                }
+            }
+        }
+
+        @Test
+        func `Rejects trailing bytes`() throws {
+            let bytes = try IETF.RFC.`6066`.CertificateStatus(response: [Byte(0xDE), Byte(0xAD)]).bytes + [Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.CertificateStatus.Error.trailingData(1)) {
+                try IETF.RFC.`6066`.CertificateStatus(binary: bytes)
+            }
+        }
     }
 }

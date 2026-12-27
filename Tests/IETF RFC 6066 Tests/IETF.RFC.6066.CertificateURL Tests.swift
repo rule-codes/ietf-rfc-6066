@@ -77,5 +77,53 @@ extension `IETF.RFC.6066.CertificateURL Tests` {
                 try IETF.RFC.`6066`.CertificateURL(type: .individualCerts, urlAndHashList: [tooLarge])
             }
         }
+
+        @Test
+        func `URL is bounded at 65535 bytes`() throws {
+            let hash = try IETF.RFC.`6066`.SHA1Hash(rawValue: `IETF.RFC.6066.CertificateURL Tests`.hash)
+            let largest = try IETF.RFC.`6066`.CertificateURL.URLAndHash(url: Array(repeating: Byte(0x61), count: 65535), sha1Hash: hash)
+            #expect(largest.bytes.prefix(2) == [Byte(0xFF), Byte(0xFF)])
+            #expect(largest.bytes.count == 2 + 65535 + 1 + 20)
+
+            #expect(throws: IETF.RFC.`6066`.CertificateURL.URLAndHash.Error.urlTooLong(65536)) {
+                try IETF.RFC.`6066`.CertificateURL.URLAndHash(url: Array(repeating: Byte(0x61), count: 65536), sha1Hash: hash)
+            }
+        }
+
+        @Test
+        func `Rejects a truncated message`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x1F), Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.CertificateURL.Error.truncated) {
+                try IETF.RFC.`6066`.CertificateURL(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects an entry cut off by the end of the list`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x03), Byte(0x00), Byte(0x01), Byte(0x61)]
+            #expect(throws: IETF.RFC.`6066`.CertificateURL.Error.truncated) {
+                try IETF.RFC.`6066`.CertificateURL(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects an empty URL when decoding`() {
+            let bytes: [Byte] = [Byte(0x00), Byte(0x00), Byte(0x17), Byte(0x00), Byte(0x00), Byte(0x01)] + `IETF.RFC.6066.CertificateURL Tests`.hash
+            #expect(throws: IETF.RFC.`6066`.CertificateURL.Error.invalidURLAndHash(.emptyURL)) {
+                try IETF.RFC.`6066`.CertificateURL(binary: bytes)
+            }
+        }
+
+        @Test
+        func `Rejects trailing bytes`() throws {
+            let entry = try IETF.RFC.`6066`.CertificateURL.URLAndHash(
+                url: `IETF.RFC.6066.CertificateURL Tests`.url,
+                sha1Hash: try IETF.RFC.`6066`.SHA1Hash(rawValue: `IETF.RFC.6066.CertificateURL Tests`.hash)
+            )
+            let bytes = try IETF.RFC.`6066`.CertificateURL(type: .pkipath, urlAndHashList: [entry]).bytes + [Byte(0x00)]
+            #expect(throws: IETF.RFC.`6066`.CertificateURL.Error.trailingData(1)) {
+                try IETF.RFC.`6066`.CertificateURL(binary: bytes)
+            }
+        }
     }
 }
