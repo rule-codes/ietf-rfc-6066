@@ -1,16 +1,26 @@
 # ietf-rfc-6066
 
+An independent implementation of IETF RFC 6066. Not affiliated with, endorsed by or certified by the IETF.
+
 Use this package when you build or read the TLS extensions of RFC 6066, most often Server Name Indication, and need their exact bytes inside a TLS handshake.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-6066", branch: "main")`
 - `.product(name: "IETF RFC 6066", package: "ietf-rfc-6066")`
 - `.product(name: "IETF RFC 6066 Standard Library Integration", package: "ietf-rfc-6066")`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -34,6 +44,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### IETF_RFC_6066
 
 - `IETF.RFC.6066` (enum)
+- `IETF.RFC.6066.Alert` (enum)
 - `IETF.RFC.6066.CertificateStatus` (struct)
 - `IETF.RFC.6066.CertificateStatus.Error` (enum)
 - `IETF.RFC.6066.CertificateStatusRequest` (struct)
@@ -48,6 +59,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.6066.CertificateURL.URLAndHash.Error` (enum)
 - `IETF.RFC.6066.ClientCertificateURL` (struct)
 - `IETF.RFC.6066.ClientCertificateURL.Error` (enum)
+- `IETF.RFC.6066.ExtensionType` (enum)
 - `IETF.RFC.6066.Fragment` (enum)
 - `IETF.RFC.6066.Fragment.Length` (enum)
 - `IETF.RFC.6066.Fragment.Length.Error` (enum)
@@ -66,6 +78,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.6066.ServerNameList.Acknowledgement` (struct)
 - `IETF.RFC.6066.ServerNameList.Acknowledgement.Error` (enum)
 - `IETF.RFC.6066.ServerNameList.Error` (enum)
+- `IETF.RFC.6066.ServerNameList.UnknownNameTypes` (enum)
 - `IETF.RFC.6066.TrustedAuthorities` (struct)
 - `IETF.RFC.6066.TrustedAuthorities.Error` (enum)
 - `IETF.RFC.6066.TrustedAuthority` (enum)
