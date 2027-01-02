@@ -5,7 +5,7 @@
     extension IETF.RFC.`6066`.SHA1Hash {
         @_disfavoredOverload
         public init(rawValue: [UInt8]) throws(Error) {
-            try self.init(rawValue: rawValue.map(Byte.init(bitPattern:)))
+            try self.init(rawValue: [Byte](bitPatterns: rawValue))
         }
     }
 #endif

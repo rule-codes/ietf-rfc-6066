@@ -6,7 +6,7 @@
         @_disfavoredOverload
         public init(responderIDList: [[UInt8]], requestExtensions: [UInt8]) throws(Error) {
             let responderIDs = responderIDList.map { $0.map(Byte.init(bitPattern:)) }
-            let extensions = requestExtensions.map(Byte.init(bitPattern:))
+            let extensions = [Byte](bitPatterns: requestExtensions)
             try self.init(responderIDList: responderIDs, requestExtensions: extensions)
         }
     }

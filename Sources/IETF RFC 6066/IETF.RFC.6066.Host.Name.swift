@@ -25,7 +25,7 @@ extension IETF.RFC.`6066`.Host {
         }
 
         public init(_ string: some StringProtocol) throws(Error) {
-            try self.init(rawValue: string.utf8.map(Byte.init(bitPattern:)))
+            try self.init(rawValue: [Byte](bitPatterns: string.utf8))
         }
     }
 }

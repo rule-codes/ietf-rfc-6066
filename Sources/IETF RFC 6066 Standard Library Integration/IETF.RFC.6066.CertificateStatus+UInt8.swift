@@ -5,7 +5,7 @@
     extension IETF.RFC.`6066`.CertificateStatus {
         @_disfavoredOverload
         public init(response: [UInt8]) throws(Error) {
-            try self.init(response: response.map(Byte.init(bitPattern:)))
+            try self.init(response: [Byte](bitPatterns: response))
         }
     }
 #endif

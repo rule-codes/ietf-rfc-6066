@@ -83,7 +83,7 @@
         @Test
         func `A certificate status serializes into one array`() {
             do throws(any Swift.Error) {
-                let status = try IETF.RFC.`6066`.CertificateStatus(response: "response".utf8.map(Byte.init(bitPattern:)))
+                let status = try IETF.RFC.`6066`.CertificateStatus(response: [Byte](utf8: "response"))
                 Self.record("IETF.RFC.`6066`.CertificateStatus.serialize(_:into:)", expected: 1) {
                     var buffer: [Byte] = []
                     IETF.RFC.`6066`.CertificateStatus.serialize(status, into: &buffer)
@@ -101,7 +101,7 @@
         func `A certificate URL message is counted from its hash up`() {
             do throws(any Swift.Error) {
                 let hash = try IETF.RFC.`6066`.SHA1Hash(rawValue: Array(repeating: Byte(0xCD), count: 20))
-                let url = "http://x".utf8.map(Byte.init(bitPattern:))
+                let url = [Byte](utf8: "http://x")
                 let entry = try IETF.RFC.`6066`.CertificateURL.URLAndHash(url: url, sha1Hash: hash)
                 let entries = [entry]
                 let message = try IETF.RFC.`6066`.CertificateURL(type: .pkipath, urlAndHashList: entries)
